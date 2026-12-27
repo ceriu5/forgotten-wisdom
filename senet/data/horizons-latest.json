@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "source": "NASA/JPL Horizons",
+  "status": "not_yet_fetched",
+  "message": "Run the Update JPL astronomy data workflow from the Actions tab to publish the first ephemeris."
+}

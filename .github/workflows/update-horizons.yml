@@ -1,0 +1,66 @@
+name: Update JPL astronomy data
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Horizons target
+        required: true
+        type: choice
+        options:
+          - "10"
+          - "301"
+          - "199"
+          - "299"
+          - "499"
+          - "599"
+          - "699"
+        default: "301"
+      datetime_utc:
+        description: "UTC date/time (YYYY-MM-DDTHH:MM); leave blank for current UTC"
+        required: false
+        type: string
+      latitude:
+        description: Observer latitude (degrees)
+        required: true
+        default: "26.0"
+        type: string
+      longitude:
+        description: Observer longitude (east-positive degrees)
+        required: true
+        default: "32.65"
+        type: string
+      elevation_m:
+        description: Observer elevation (metres)
+        required: true
+        default: "0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Fetch Horizons ephemeris
+        env:
+          TARGET: ${{ inputs.target }}
+          DATETIME_UTC: ${{ inputs.datetime_utc }}
+          LATITUDE: ${{ inputs.latitude }}
+          LONGITUDE: ${{ inputs.longitude }}
+          ELEVATION_M: ${{ inputs.elevation_m }}
+        run: python3 scripts/update_horizons.py
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add senet/data/horizons-latest.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "Update JPL Horizons reference data"
+            git push
+          fi
