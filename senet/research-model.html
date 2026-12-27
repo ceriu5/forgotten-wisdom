@@ -41,7 +41,7 @@ $('fetch').onclick=()=>{try{let url=reqUrl();last={url,target:$('target').select
 function download(n,s){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
 function showRows(){if(!rows.length){$('imported').className='empty';$('imported').textContent='No external data imported.';$('compare').className='empty';$('compare').textContent='No compatible comparisons yet.';return}$('imported').className='tablewrap';$('imported').innerHTML='<table><thead><tr><th>Target</th><th>UTC</th><th>Quantity</th><th>Value</th><th>Unit</th><th>Frame</th><th>Time scale</th><th>Kind</th><th>Source</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+['target','datetime_utc','quantity','value','unit','frame','time_scale','data_kind','source'].map(k=>'<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table>';$('compare').className='empty';$('compare').textContent='No automatic differences calculated: imported rows and the JPL response are preserved separately until exact target, UTC timestamp, quantity, unit, frame and time-scale compatibility is verified.'}
 function importHorizons(s){
-const soe=s.indexOf('$SOE'),eoe=s.indexOf('$EOE');
+const soe=s.indexOf('$$SOE'),eoe=s.indexOf('$$EOE');
 if(soe<0||eoe<soe)return false;
 const before=s.slice(0,soe).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\*+$/.test(x));
 const header=[...before].reverse().find(x=>/Date__\s*\(UT\)/i.test(x)&&x.includes(','))||[...before].reverse().find(x=>x.includes(',')&&/(R\.A\.|DEC_|Azi_|Elev_)/i.test(x));if(!header)throw Error('Could not identify the Horizons CSV column header before $SOE.');
