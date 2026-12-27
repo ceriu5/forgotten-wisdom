@@ -44,7 +44,7 @@ function importHorizons(s){
 const soe=s.indexOf('$SOE'),eoe=s.indexOf('$EOE');
 if(soe<0||eoe<soe)return false;
 const before=s.slice(0,soe).split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\*+$/.test(x));
-const header=before[before.length-1];if(!header||!header.includes(','))throw Error('Could not identify the Horizons CSV column header before $SOE.');
+const header=[...before].reverse().find(x=>/Date__\s*\(UT\)/i.test(x)&&x.includes(','))||[...before].reverse().find(x=>x.includes(',')&&/(R\.A\.|DEC_|Azi_|Elev_)/i.test(x));if(!header)throw Error('Could not identify the Horizons CSV column header before $SOE.');
 const body=s.slice(soe+5,eoe).trim();if(!body)throw Error('The Horizons response contains no ephemeris rows.');
 const parsed=csvParse(header+'\n'+body);
 const dateKey=Object.keys(parsed[0]).find(k=>/date/i.test(k));if(!dateKey)throw Error('Horizons table has no recognizable date column.');
