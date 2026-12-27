@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senet Research Model | Forgotten Wisdom</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#171c30;--panel2:#202741;--ink:#edf0f8;--muted:#aab4ca;--line:#39445f;--gold:#e1bd70;--blue:#83b9ef;--green:#85d4b2;--red:#e49a91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#222a46 0,#0d1020 62%);color:var(--ink);font:15px/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px 18px 56px}a{color:var(--gold)}h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0 4px}h2{font-size:1.25rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px;color:var(--gold)}p{color:var(--muted)}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.sub{color:var(--muted);max-width:850px;margin:4px 0 20px}.panel{background:#151a2bdc;border:1px solid var(--line);border-radius:15px;padding:17px;margin:15px 0;box-shadow:0 12px 28px #0003}.tag{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:99px;font-size:.75rem;color:var(--muted)}.tag.ref{color:var(--blue);border-color:#557ca5}.tag.model{color:var(--green);border-color:#477f6b}.tag.warn{color:var(--gold);border-color:#8c7546}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:5px}.field input,.field select,textarea{width:100%;background:#0e1425;border:1px solid #465371;border-radius:8px;color:var(--ink);padding:10px;font:inherit}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}button,.filelabel{background:#293550;color:var(--ink);border:1px solid #657596;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button.primary{background:#51452d;border-color:#9a8050}button:hover,.filelabel:hover{filter:brightness(1.2)}.boardgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.square{position:relative;aspect-ratio:1.12;background:#202741;border:1px solid #465371;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0}.square .n{position:absolute;top:4px;left:6px;color:#8d9ab5;font-size:.68rem}.square .name{font-size:clamp(.58rem,1.3vw,.82rem);font-weight:650}.square.zodiac{border-color:#547da7;background:#1c2d45}.square.pair{border-color:#827047;background:#302a24}.square .markers{display:flex;gap:3px;margin-top:4px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.sun{background:#f4c65e}.dot.pair{background:#83d2b0}.boardlegend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-top:12px}.boardlegend span{display:flex;align-items:center;gap:6px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{background:#0e1425;border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.result h3{margin-bottom:5px}.big{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:720px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;background:#1a2135}td{font-variant-numeric:tabular-nums}.refcol{color:var(--blue)}.modelcol{color:var(--green)}.diffcol{color:var(--gold)}.empty{padding:18px;text-align:center;color:var(--muted);background:#0e1425;border:1px dashed #465371;border-radius:10px}.small{font-size:.82rem;color:var(--muted)}.sourcegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.source{background:#0e1425;border:1px solid var(--line);border-radius:10px;padding:12px}.source strong{display:block;margin-bottom:4px}.source p{font-size:.82rem;margin:0 0 7px}.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:15px;color:#8893aa;font-size:.85rem}
+@media(max-width:650px){main{padding:16px 11px 40px}.panel{padding:12px}.boardgrid{gap:3px}.square{border-radius:4px}.square .n{top:2px;left:3px;font-size:.58rem}.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="research.html">← Research directions</a><span class="tag warn">Experimental model · not the main clock</span></div>
+<h1>Senet Astronomical Research Model</h1>
+<p class="sub">A separate test bench for the proposed 30 / 20 / 36 architecture. The board markers show the current model's interpretation. The data panels below show the actual calculated values and independent reference values separately, so the board cannot obscure what the model is saying.</p>
+<section class="panel">
+<h2>Observation settings</h2>
+<div class="controls">
+<div class="field"><label for="dt">Date and time (UTC)</label><input id="dt" type="datetime-local"></div>
+<div class="field"><label for="lat">Observer latitude (°)</label><input id="lat" type="number" step="0.0001" value="26.0"></div>
+<div class="field"><label for="lon">Observer longitude (° east)</label><input id="lon" type="number" step="0.0001" value="32.65"></div>
+<div class="field"><label for="elev">Elevation (metres)</label><input id="elev" type="number" step="1" value="0"></div>
+<div class="field"><label for="mapping">Board mapping experiment</label><select id="mapping"><option value="a">A · 12 zodiac + 18 paired decan positions</option><option value="b">B · 18 paired positions only (two groups of 9)</option></select></div>
+<div class="field"><label for="scale">Clock overlay</label><select id="scale"><option value="40">40-minute intervals</option><option value="10">10-minute intervals</option><option value="seasonal">Seasonal hours (calculated separately)</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="update">Update model markers and outputs</button><button id="now">Use current UTC time</button><button id="reset">Reset Egypt test location</button></div>
+<p class="small">Initial reference location is a test coordinate near 26° N in Egypt, not a claim about a specific ancient observing site. Longitude is east-positive. All input times are interpreted as UTC.</p>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">30-square board · model markers</h2><span class="tag model">Board interpretation only</span></div>
+<p class="small">Candidate mapping A provisionally assigns squares 1–12 to zodiac signs and 13–30 to 18 paired decan positions. The markers are model-derived; the squares do not display the source data itself.</p>
+<div id="board" class="boardgrid" aria-label="Thirty-square experimental Senet register"></div>
+<div class="boardlegend"><span><i class="dot sun"></i> Solar zodiac marker</span><span><i class="dot pair"></i> Paired-decan marker</span><span>Blue cells: proposed zodiac register · ochre cells: proposed paired-decan register</span></div>
+</section>
+<section class="panel">
+<h2>Calculated output · our model</h2>
+<p class="small">This first baseline uses the legacy linear mean-longitude rates from the existing clock. It is intentionally low precision and is not an ephemeris. No star coordinates, rise/set events, or heliacal visibility are claimed yet.</p>
+<div class="twocol" id="modelCards"></div>
+<div class="tablewrap" style="margin-top:13px"><table><thead><tr><th>Target</th><th>Model ecliptic longitude</th><th>Zodiac position</th><th>Decan within sign</th><th>Board marker</th><th>Model status</th></tr></thead><tbody id="modelRows"></tbody></table></div>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2 style="margin:0">Independent astronomy reference data</h2><span class="tag ref">External source · imported</span></div>
+<p>Import a CSV containing independently sourced values. Keep the provider's original values and metadata; do not copy our model output into this section. A reference row is not automatically a direct observation—label ephemerides/catalogue data as reference calculations.</p>
+<div class="field" style="margin-top:12px"><label for="csv">Paste comparison CSV</label><textarea id="csv" rows="5" placeholder="target,datetime_utc,ecliptic_longitude_deg,ra_deg,dec_deg,azimuth_deg,altitude_deg,source,data_kind&#10;Sun,2026-12-27T12:00:00Z,275.2,,,,,JPL Horizons,ephemeris"></textarea></div>
+<div class="actions"><button class="primary" id="import">Import CSV reference</button><label class="filelabel" for="file">Choose CSV file</label><input id="file" type="file" accept=".csv,text/csv" hidden><button id="clear">Clear imported reference</button></div>
+<p class="small">Supported columns: target, datetime_utc, ecliptic_longitude_deg, ra_deg, dec_deg, azimuth_deg, altitude_deg, source, data_kind. Use decimal degrees. Keep source name and whether the row is an ephemeris, catalogue value, or observation.</p>
+<div id="referenceRows" class="empty">No external reference data imported yet. The reference column will remain blank until you supply independent data.</div>
+</section>
+<section class="panel">
+<h2>Side-by-side comparison · never blended</h2>
+<p class="small">Only compatible values are compared. For longitude, target and timestamp must match; imported values must use the same ecliptic frame and epoch as the model before a difference is meaningful. Otherwise the difference is shown as “not comparable.”</p>
+<div id="comparison" class="empty">Import an external reference CSV to populate this comparison. Our model and the reference will remain separately labeled.</div>
+</section>
+<section class="panel">
+<h2>Reference source desk</h2>
+<div class="sourcegrid">
+<div class="source"><strong>NASA/JPL Horizons</strong><p>Solar-system ephemerides. Choose observer location, time, coordinate frame and quantities; preserve the query settings with the export.</p><a href="https://ssd.jpl.nasa.gov/horizons/">Open Horizons</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">API guide</a></div>
+<div class="source"><strong>ESA Gaia Archive</strong><p>Stellar catalogue astrometry, proper motions and source identifiers. Catalogue positions are not live observations.</p><a href="https://gea.esac.esa.int/archive/">Open Gaia Archive</a></div>
+<div class="source"><strong>SIMBAD</strong><p>Object identification, alternate designations and bibliography. Follow underlying catalogue references for astrometry.</p><a href="https://simbad.cds.unistra.fr/simbad/">Open SIMBAD</a></div>
+<div class="source"><strong>US Naval Observatory</strong><p>Independent Sun and Moon data services for cross-checking selected date/time calculations.</p><a href="https://aa.usno.navy.mil/data">Open USNO data</a></div>
+</div>
+</section>
+<section class="panel">
+<h2>Research record and safeguards</h2>
+<ul class="small">
+<li>External reference data, direct observations, and our model predictions are three different data classes.</li>
+<li>Preserve source URL, provider, retrieval time, target identifier, observer location, time scale, coordinate frame, epoch, units, and uncertainty.</li>
+<li>Do not tune board layout or piece movement simply to reduce a discrepancy. Record proposed rule changes as new model variants and retest old and unseen cases.</li>
+<li>The current Sun/planet formula is only a display baseline. Replace it with a validated ephemeris calculation before using it for precision comparisons.</li>
+<li>Star identification, proper-motion propagation, apparent place, rise/set, refraction, horizon and heliacal visibility are future modules; they are not yet calculated here.</li>
+</ul>
+</section>
+<div class="foot">Forgotten Wisdom · Research-only model · <a href="index.html">Existing Senet Lunar Clock</a> remains unchanged · <a href="https://github.com/ceriu5/forgotten-wisdom">Source repository</a></div>
+</main>
+<script>
+const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const planets={Sun:[280.46,.9856474],Moon:[218.32,13.176396],Mercury:[252.25,4.092334],Venus:[181.98,1.60213],Mars:[355.43,.524039],Jupiter:[34.35,.083091],Saturn:[50.08,.033459]};
+const epoch=Date.UTC(2000,0,1,12),$=id=>document.getElementById(id);
+let references=[];
+function fmt(x,d=3){return Number.isFinite(x)?x.toFixed(d)+'°':'—'}
+function parseDate(){const v=$('dt').value;return v?new Date(v+'Z'):new Date()}
+function model(t){const days=(t-epoch)/86400000,out={};for(const [name,p] of Object.entries(planets)){const lon=((p[0]+p[1]*days)%360+360)%360,sign=Math.floor(lon/30),decan=Math.floor((lon%30)/10)+1,globalDecan=Math.floor(lon/10)+1;out[name]={lon,sign:signs[sign],signIndex:sign+1,decan,globalDecan,pair:Math.floor((globalDecan-1)/2)+1};}return out}
+function boardRender(m){const b=$('board');b.innerHTML='';const mapping=$('mapping').value;for(let i=1;i<=30;i++){const el=document.createElement('div');el.className='square '+(mapping==='a'?(i<=12?'zodiac':'pair'):'pair');let label=i<=12?signs[i-1].slice(0,3):'Pair '+(i-12);let markers=[];for(const [name,v] of Object.entries(m)){if(name==='Sun'&&mapping==='a'&&i===v.signIndex)markers.push('<i class="dot sun"></i>');if(i===(mapping==='a'?12+v.pair:v.pair))markers.push('<i class="dot pair"></i>');}el.innerHTML='<span class="n">'+i+'</span><span class="name">'+label+'</span><span class="markers">'+markers.join('')+'</span>';b.appendChild(el)}}
+function render(){const t=parseDate(),m=model(t),sun=m.Sun;boardRender(m);$('modelCards').innerHTML='<div class="result"><h3>Solar reference marker</h3><div class="big">'+sun.sign+' · '+fmt(sun.lon)+'</div><div class="small">Mean-longitude baseline · sign '+sun.signIndex+' · global decan '+sun.globalDecan+'</div></div><div class="result"><h3>Paired decan marker</h3><div class="big">Pair '+sun.pair+' of 18</div><div class="small">Global decans '+(2*sun.pair-1)+' and '+(2*sun.pair)+' under consecutive-pair assumption</div></div>';
+$('modelRows').innerHTML=Object.entries(m).map(([n,v])=>'<tr><td>'+n+'</td><td>'+fmt(v.lon)+'</td><td>'+v.sign+'</td><td>'+v.decan+'</td><td>'+(n==='Sun'?'Zodiac '+v.signIndex+' + pair '+v.pair:'Pair '+v.pair)+'</td><td><span class="tag warn">Low-precision baseline</span></td></tr>').join('');renderReference(m,t)}
+function parseCSV(s){const lines=s.trim().split(/\r?\n/);if(lines.length<2)throw Error('Add a header and at least one data row.');const headers=lines.shift().split(',').map(x=>x.trim().toLowerCase());return lines.filter(Boolean).map(line=>{const vals=line.split(',');const o={};headers.forEach((h,i)=>o[h]=(vals[i]||'').trim());return o})}
+function renderReference(m,t){const box=$('referenceRows'),comp=$('comparison');if(!references.length){box.className='empty';box.textContent='No external reference data imported yet. The reference column will remain blank until you supply independent data.';comp.className='empty';comp.textContent='Import an external reference CSV to populate this comparison. Our model and the reference will remain separately labeled.';return}
+box.className='tablewrap';box.innerHTML='<table><thead><tr><th>Target</th><th>Reference time</th><th>Ecliptic longitude</th><th>RA</th><th>Dec</th><th>Alt / Az</th><th>Source</th><th>Data type</th></tr></thead><tbody>'+references.map(r=>'<tr><td>'+safe(r.target)+'</td><td>'+safe(r.datetime_utc)+'</td><td>'+val(r.ecliptic_longitude_deg)+'</td><td>'+val(r.ra_deg)+'</td><td>'+val(r.dec_deg)+'</td><td>'+val(r.altitude_deg)+' / '+val(r.azimuth_deg)+'</td><td>'+safe(r.source)+'</td><td>'+safe(r.data_kind||'reference')+'</td></tr>').join('')+'</tbody></table>';
+const rows=references.map(r=>{const target=Object.keys(m).find(k=>k.toLowerCase()===String(r.target).toLowerCase());let diff='Not comparable';if(target&&r.ecliptic_longitude_deg!==''&&Number.isFinite(Number(r.ecliptic_longitude_deg))){const delta=((Number(r.ecliptic_longitude_deg)-m[target].lon+540)%360)-180;diff=fmt(delta)}return '<tr><td>'+safe(r.target)+'</td><td class="refcol">'+val(r.ecliptic_longitude_deg)+'</td><td class="modelcol">'+(target?fmt(m[target].lon):'No matching model target')+'</td><td class="diffcol">'+diff+'</td><td>'+safe(r.source)+'</td><td>'+safe(r.datetime_utc)+'</td></tr>'}).join('');
+comp.className='tablewrap';comp.innerHTML='<table><thead><tr><th>Target</th><th>External reference</th><th>Our model prediction</th><th>Difference</th><th>Reference source</th><th>Reference timestamp</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+function val(v){return v!==undefined&&v!==''?safe(v):'—'}function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('update').onclick=render;$('mapping').onchange=render;$('scale').onchange=()=>{};$('now').onclick=()=>{$('dt').value=new Date().toISOString().slice(0,16);render()};$('reset').onclick=()=>{$('lat').value='26.0';$('lon').value='32.65';$('elev').value='0';render()};
+$('import').onclick=()=>{try{references=parseCSV($('csv').value);render()}catch(e){alert(e.message)}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('csv').value=await f.text();try{references=parseCSV($('csv').value);render()}catch(err){alert(err.message)}};
+$('clear').onclick=()=>{references=[];$('csv').value='';render()};
+$('dt').value=new Date().toISOString().slice(0,16);render();
+</script>
+</body></html>
