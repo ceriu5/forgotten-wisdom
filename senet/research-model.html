@@ -51,6 +51,23 @@
 <p class="small">Only compatible values are compared. For longitude, target and timestamp must match; imported values must use the same ecliptic frame and epoch as the model before a difference is meaningful. Otherwise the difference is shown as “not comparable.”</p>
 <div id="comparison" class="empty">Import an external reference CSV to populate this comparison. Our model and the reference will remain separately labeled.</div>
 </section>
+
+<section class="panel">
+<h2>Field observation log · inclinometer / merkhet experiment</h2>
+<p>Record an actual sighting separately from the model and imported ephemeris. This is an experimental field protocol inspired by the Egyptian merkhet-and-bay arrangement; it does not claim that a modern inclinometer was used in antiquity.</p>
+<div class="controls">
+<div class="field"><label for="obsTarget">Target / star name</label><input id="obsTarget" placeholder="e.g. Sirius"></div>
+<div class="field"><label for="obsTime">Observation time (UTC)</label><input id="obsTime" type="datetime-local"></div>
+<div class="field"><label for="obsAltitude">Measured altitude (degrees)</label><input id="obsAltitude" type="number" step="0.01" placeholder="e.g. 32.45"></div>
+<div class="field"><label for="obsAzimuth">Measured azimuth (degrees, optional)</label><input id="obsAzimuth" type="number" step="0.01" placeholder="0–360"></div>
+<div class="field"><label for="obsInstrument">Instrument / method</label><select id="obsInstrument"><option>Modern digital inclinometer</option><option>Reconstructed merkhet + bay</option><option>Plumb-line quadrant</option><option>Other manual sighting tool</option></select></div>
+<div class="field"><label for="obsUncertainty">Estimated uncertainty (degrees)</label><input id="obsUncertainty" type="number" step="0.01" value="0.5"></div>
+</div>
+<div class="field" style="margin-top:10px"><label for="obsNotes">Conditions and notes (horizon, calibration, repeat readings)</label><textarea id="obsNotes" rows="3" placeholder="Record horizon obstruction, calibration, observer, repeated measurements, weather..."></textarea></div>
+<div class="actions"><button class="primary" id="saveObservation">Add field observation</button><button id="exportObservations">Export observation CSV</button><button id="clearObservations">Clear observation log</button></div>
+<div id="observationLog" class="empty">No field observations recorded in this session. Export the log to preserve it; this prototype does not yet store observations permanently.</div>
+</section>
+
 <section class="panel">
 <h2>Reference source desk</h2>
 <div class="sourcegrid">
@@ -89,6 +106,13 @@ box.className='tablewrap';box.innerHTML='<table><thead><tr><th>Target</th><th>Re
 const rows=references.map(r=>{const target=Object.keys(m).find(k=>k.toLowerCase()===String(r.target).toLowerCase());let diff='Not comparable';if(target&&r.ecliptic_longitude_deg!==''&&Number.isFinite(Number(r.ecliptic_longitude_deg))){const delta=((Number(r.ecliptic_longitude_deg)-m[target].lon+540)%360)-180;diff=fmt(delta)}return '<tr><td>'+safe(r.target)+'</td><td class="refcol">'+val(r.ecliptic_longitude_deg)+'</td><td class="modelcol">'+(target?fmt(m[target].lon):'No matching model target')+'</td><td class="diffcol">'+diff+'</td><td>'+safe(r.source)+'</td><td>'+safe(r.datetime_utc)+'</td></tr>'}).join('');
 comp.className='tablewrap';comp.innerHTML='<table><thead><tr><th>Target</th><th>External reference</th><th>Our model prediction</th><th>Difference</th><th>Reference source</th><th>Reference timestamp</th></tr></thead><tbody>'+rows+'</tbody></table>'}
 function val(v){return v!==undefined&&v!==''?safe(v):'—'}function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+let observations=[];
+function renderObservations(){const box=$('observationLog');if(!observations.length){box.className='empty';box.textContent='No field observations recorded in this session. Export the log to preserve it; this prototype does not yet store observations permanently.';return}box.className='tablewrap';box.innerHTML='<table><thead><tr><th>Target</th><th>UTC</th><th>Altitude</th><th>Azimuth</th><th>Instrument</th><th>Uncertainty</th><th>Notes</th></tr></thead><tbody>'+observations.map(o=>'<tr><td>'+safe(o.target)+'</td><td>'+safe(o.time)+'</td><td>'+safe(o.altitude)+'°</td><td>'+safe(o.azimuth||'—')+'</td><td>'+safe(o.instrument)+'</td><td>±'+safe(o.uncertainty)+'°</td><td>'+safe(o.notes)+'</td></tr>').join('')+'</tbody></table>'}
+$('saveObservation').onclick=()=>{const target=$('obsTarget').value.trim(),alt=$('obsAltitude').value,time=$('obsTime').value;if(!target||alt===''||!time){alert('Enter a target, observation time, and measured altitude.');return}observations.push({target,time,altitude:alt,azimuth:$('obsAzimuth').value,instrument:$('obsInstrument').value,uncertainty:$('obsUncertainty').value,notes:$('obsNotes').value});renderObservations()};
+$('clearObservations').onclick=()=>{observations=[];renderObservations()};
+$('exportObservations').onclick=()=>{if(!observations.length){alert('There are no observations to export.');return}const keys=['target','time','altitude','azimuth','instrument','uncertainty','notes'];const csv=[keys.join(','),...observations.map(o=>keys.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=url;a.download='senet-field-observations.csv';a.click();URL.revokeObjectURL(url)};
+
 $('update').onclick=render;$('mapping').onchange=render;$('scale').onchange=()=>{};$('now').onclick=()=>{$('dt').value=new Date().toISOString().slice(0,16);render()};$('reset').onclick=()=>{$('lat').value='26.0';$('lon').value='32.65';$('elev').value='0';render()};
 $('import').onclick=()=>{try{references=parseCSV($('csv').value);render()}catch(e){alert(e.message)}};
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('csv').value=await f.text();try{references=parseCSV($('csv').value);render()}catch(err){alert(err.message)}};
