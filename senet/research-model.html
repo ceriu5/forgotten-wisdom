@@ -52,9 +52,10 @@
 <div id="comparison" class="empty">Import an external reference CSV to populate this comparison. Our model and the reference will remain separately labeled.</div>
 </section>
 
+<div class="note"><strong>Later field test — instructions, not a current requirement:</strong> the physical method is documented in the <a href="research.html">Research Directions</a>. When tested, record repeated altitude readings and (if reliable) true azimuth. Compare solar-system targets with JPL Horizons; identify stars through SIMBAD and use Gaia astrometry where available. Keep measured observations, catalogue data, ephemerides, and board predictions as separate data classes.</div>
 <section class="panel">
 <h2>Field observation log · inclinometer / merkhet experiment</h2>
-<p>Record an actual sighting separately from the model and imported ephemeris. This is an experimental field protocol inspired by the Egyptian merkhet-and-bay arrangement; it does not claim that a modern inclinometer was used in antiquity.</p>
+<p>This panel is a future data-entry aid for use after carrying out the written field protocol. It does not perform a sighting or calculate the sky. The reconstruction is inspired by the merkhet-and-bay concept; it does not claim that a modern inclinometer was used in antiquity.</p>
 <div class="controls">
 <div class="field"><label for="obsTarget">Target / star name</label><input id="obsTarget" placeholder="e.g. Sirius"></div>
 <div class="field"><label for="obsTime">Observation time (UTC)</label><input id="obsTime" type="datetime-local"></div>
@@ -71,9 +72,9 @@
 <section class="panel">
 <h2>Reference source desk</h2>
 <div class="sourcegrid">
-<div class="source"><strong>NASA/JPL Horizons</strong><p>Solar-system ephemerides. Choose observer location, time, coordinate frame and quantities; preserve the query settings with the export.</p><a href="https://ssd.jpl.nasa.gov/horizons/">Open Horizons</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">API guide</a></div>
-<div class="source"><strong>ESA Gaia Archive</strong><p>Stellar catalogue astrometry, proper motions and source identifiers. Catalogue positions are not live observations.</p><a href="https://gea.esac.esa.int/archive/">Open Gaia Archive</a></div>
-<div class="source"><strong>SIMBAD</strong><p>Object identification, alternate designations and bibliography. Follow underlying catalogue references for astrometry.</p><a href="https://simbad.cds.unistra.fr/simbad/">Open SIMBAD</a></div>
+<div class="source"><strong>NASA/JPL Horizons</strong><p>Reference ephemerides for the Sun, Moon and planets. Request observer azimuth/elevation for the exact site and UTC time. Not a star catalogue.</p><a href="https://ssd.jpl.nasa.gov/horizons/">Open Horizons</a> · <a href="https://ssd-api.jpl.nasa.gov/doc/horizons.html">API guide</a></div>
+<div class="source"><strong>ESA Gaia Archive</strong><p>Stellar astrometry: source IDs, positions, reference epoch, proper motions, parallax and uncertainties. Propagate positions to the observation date before local-horizon comparison.</p><a href="https://gea.esac.esa.int/archive/">Open Gaia Archive</a></div>
+<div class="source"><strong>SIMBAD</strong><p>Identify stars by stable object identifiers and trace catalogue references. Use Gaia or another astrometric catalogue for epoch and proper-motion data.</p><a href="https://simbad.cds.unistra.fr/simbad/">Open SIMBAD</a></div>
 <div class="source"><strong>US Naval Observatory</strong><p>Independent Sun and Moon data services for cross-checking selected date/time calculations.</p><a href="https://aa.usno.navy.mil/data">Open USNO data</a></div>
 </div>
 </section>
