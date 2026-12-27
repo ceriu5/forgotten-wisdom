@@ -1,0 +1,150 @@
+# The 36 Decans: Calendar Structure and a Senet Design Bridge
+
+**Status:** Background research and design hypothesis  
+**Purpose:** Preserve a possible astronomical/calendar framework for future work connecting Senet, the 36 decans, and the 72-name schema.  
+**Important distinction:** This document separates historically attested Egyptian material from later Hellenistic/medieval astrological systems and from proposed game encodings. Numerical correspondences are useful design leads, not proof of historical transmission.
+
+## 1. The historically grounded 36: Egyptian decans
+
+The Egyptian decans are a stellar/timekeeping system. In the familiar civil-calendar arithmetic:
+
+- 12 months × 30 days = 360 days.
+- 36 decans × 10 days = 360 days.
+- Five epagomenal days complete the 365-day civil year.
+
+The decanal system is attested in Egyptian astronomical material from the Middle Kingdom onward. Important evidence includes the diagonal star clocks and later astronomical ceilings and temple lists, including the ceiling associated with Senenmut (18th Dynasty, reign of Hatshepsut) and lists at Dendera and Edfu.
+
+The 36 decans should not be treated as simply identical to the later zodiacal decans. Egyptian decan lists, names, identifications, and calendrical functions changed over time. The familiar arithmetic is a strong structural anchor, but any reconstruction of the actual star groups and their sequence needs to cite the relevant primary list and specialist edition.
+
+A major scholarly reference for the decans is Otto Neugebauer and Richard A. Parker, *Egyptian Astronomical Texts*, vol. III: *Decans, Planets, Constellations and Zodiacs* (1969). Dendera and Edfu temple material provides additional later evidence.
+
+## 2. Three different 36s — keep them distinct
+
+| System | Structure | Historical character |
+|---|---|---|
+| Egyptian stellar decans | 36 decans associated with ten-day periods; 360-day framework plus five epagomenal days | Ancient Egyptian astronomy and calendrics |
+| Hellenistic zodiacal decans/faces | 12 zodiac signs × 3 faces of 10° = 36 | Hellenistic astrological system, developed in later traditions |
+| *Testament of Solomon* spirits | 36 stoicheia / rulers associated in the text with bodily afflictions or parts | Late antique magical-literary tradition; surviving recensions and dating are complex |
+
+The later astrological and magical traditions sometimes bring these 36-fold systems into contact or interpret them through one another. That does not establish that the Egyptian stellar decans, zodiacal faces, and the 36 spirits began as one system.
+
+Useful references for the later traditions include the *Picatrix* and Heinrich Cornelius Agrippa, *De occulta philosophia*, especially book II, chapter 37, for decanal images. The *Testament of Solomon* can be consulted in the Greek edition of F. C. Conybeare / C. C. McCown and in the translation by D. C. Duling in *The Old Testament Pseudepigrapha*, vol. 1. Editions and translations should be checked before treating a particular list of names or body-part assignments as fixed.
+
+## 3. A later planetary sequence as a design overlay
+
+A common medieval/early-modern presentation of the 36 zodiacal decans assigns planetary rulers in repeating Chaldean order:
+
+**Saturn → Jupiter → Mars → Sun → Venus → Mercury → Moon**
+
+Some tables choose a different starting point according to the first sign/face being tabulated. In the Aries-first sequence used in this project as a working convention, the sequence is:
+
+**Mars → Sun → Venus → Mercury → Moon → Saturn → Jupiter**, repeated.
+
+Because 36 = 5 × 7 + 1, the 36th position repeats the ruler assigned to the first position when this seven-planet cycle is used. This is a property of the chosen sequence, not evidence that the ancient Egyptian decan system itself used this exact planetary rulership scheme.
+
+### Aries-first working table
+
+Each zodiac sign is divided into three 10° faces. The day numbers below are a parallel index for the proposed 360-day design, not literal civil dates or a claim that Egyptian star decans map one-to-one onto zodiacal faces.
+
+| Sign | Face 1 | Face 2 | Face 3 |
+|---|---|---|---|
+| Aries | d1–10 · Mars | d11–20 · Sun | d21–30 · Venus |
+| Taurus | d31–40 · Mercury | d41–50 · Moon | d51–60 · Saturn |
+| Gemini | d61–70 · Jupiter | d71–80 · Mars | d81–90 · Sun |
+| Cancer | d91–100 · Venus | d101–110 · Mercury | d111–120 · Moon |
+| Leo | d121–130 · Saturn | d131–140 · Jupiter | d141–150 · Mars |
+| Virgo | d151–160 · Sun | d161–170 · Venus | d171–180 · Mercury |
+| Libra | d181–190 · Moon | d191–200 · Saturn | d201–210 · Jupiter |
+| Scorpio | d211–220 · Mars | d221–230 · Sun | d231–240 · Venus |
+| Sagittarius | d241–250 · Mercury | d251–260 · Moon | d261–270 · Saturn |
+| Capricorn | d271–280 · Jupiter | d281–290 · Mars | d291–300 · Sun |
+| Aquarius | d301–310 · Venus | d311–320 · Mercury | d321–330 · Moon |
+| Pisces | d331–340 · Saturn | d341–350 · Jupiter | d351–360 · Mars |
+
+The five epagomenal days are represented separately, outside the 360-day sequence.
+
+## 4. The 72-unit bridge: a proposed quinance layer
+
+A useful design subdivision is:
+
+- 36 decans × 2 five-day units = 72 five-day units.
+- Each decan therefore has a first and second five-day half.
+- These 72 units can serve as a structural bridge to a 72-name schema.
+
+This five-day subdivision is a proposed encoding for the project. It should be called a **five-day half-decan** or **quinance** as a project term unless a specific historical source is supplied for the use of *quinance* in this exact sense. Do not present the 72 units as an independently attested ancient Egyptian calendar layer.
+
+In the proposed Aries-first indexing:
+- d1–10 corresponds to q1–2.
+- d11–20 corresponds to q3–4.
+- …
+- d351–360 corresponds to q71–72.
+
+The five epagomenal days remain separate markers and are not included among the 72 five-day units.
+
+## 5. Six-by-six coordinate grid
+
+A 36-cell square gives every decan a stable coordinate:
+
+\[
+d = 6(r-1)+c, \qquad r,c \in \{1,2,3,4,5,6\}
+\]
+
+|  | c1 | c2 | c3 | c4 | c5 | c6 |
+|---|---:|---:|---:|---:|---:|---:|
+| r1 | 1 | 2 | 3 | 4 | 5 | 6 |
+| r2 | 7 | 8 | 9 | 10 | 11 | 12 |
+| r3 | 13 | 14 | 15 | 16 | 17 | 18 |
+| r4 | 19 | 20 | 21 | 22 | 23 | 24 |
+| r5 | 25 | 26 | 27 | 28 | 29 | 30 |
+| r6 | 31 | 32 | 33 | 34 | 35 | 36 |
+
+The coordinate labels are row/column pairs 11 through 66. This is a convenient address system for a 36-item set; it is a modern design choice, not an attested Egyptian notation.
+
+### Possible Soyga comparison
+
+The *Book of Soyga* contains a complex system of tables. A proposed comparison is 36 tables, each 36 × 36:
+
+\[
+36 \times 36 \times 36 = 36^3 = 46,656 = 6^6
+\]
+
+This arithmetic creates a six-dimensional, six-valued address space. It may be useful as a formal analogy for indexing or generating a matrix. It does **not**, by itself, show that Soyga's tables were keyed to Egyptian decans, or that decan names were used as six-letter seeds. Those are research hypotheses requiring independent textual evidence.
+
+## 6. Proposed Senet mapping
+
+The following is a design hypothesis for testing against the board and rules. It is not a claim that Senet historically encoded the decan calendar.
+
+| Game element | Proposed correspondence | Status |
+|---|---|---|
+| 30-square Senet board | One 30-day Egyptian civil-calendar month | Calendar analogy |
+| Three rows of ten squares | Three ten-day decan periods within a 30-day month | Structural mapping |
+| 12 boards / 12 rounds | 12 × 30 = 360 days | Proposed year-scale model |
+| Five off-board markers | Five epagomenal days | Strong calendrical correspondence |
+| Seven traveling bits | Seven classical planets | Later astrological overlay / game mechanic |
+| 72 triplets or names | 72 five-day halves of 36 decans | Proposed schema |
+| 6 × 6 grid | Coordinate address for 36 decans | Modern indexing layer |
+
+The arithmetic is internally consistent:
+
+- 3 decans per 30-day month.
+- 4 months per season × 3 seasons = 12 months.
+- 12 months × 3 decans = 36 decans.
+- 36 decans × 2 five-day halves = 72 five-day units.
+- 360 days + 5 epagomenal days = 365 days.
+
+The board mapping is an interpretive model. Senet's archaeological and textual evidence does not presently establish that its 30 squares were designed as a literal decan calendar. The game's historical development, board variants, and changing religious meanings need to be studied independently.
+
+## 7. Research tasks before treating the model as historical
+
+1. Build a source-based table of Egyptian decan names from a specified primary witness and edition. Preserve the Egyptian transliteration, source, period, and any uncertainty in star identification.
+2. Compare the Senenmut diagonal star-clock material with later Dendera/Edfu lists rather than merging their decan sequences into one timeless list.
+3. Build a separate table of the 36 Hellenistic zodiacal faces, recording the source tradition and variant planetary rulerships.
+4. Transcribe the 36 *Testament of Solomon* figures from a specified edition/translation, keeping names and bodily associations distinct from Egyptian decan names.
+5. Verify the exact *Picatrix* and Agrippa passages before assigning images, spirits, or planetary rulers to particular Egyptian stars.
+6. Treat the 72 five-day units, six-by-six coordinates, Soyga relationship, and Senet board mapping as project hypotheses until primary-source evidence supports stronger claims.
+
+## 8. Working conclusion
+
+The most defensible foundation is the Egyptian calendrical structure: **36 ten-day periods = 360 days, with five additional epagomenal days completing the civil year.** The 72-part layer follows arithmetically if each ten-day period is divided into two five-day halves. The planetary sequence, zodiacal faces, Solomonic spirits, Soyga matrix, and Senet correspondences are separate historical or modern layers that may be compared, but should not be collapsed into a single ancient system without evidence.
+
+This distinction lets the project use the numerical architecture creatively while keeping historical claims testable.
