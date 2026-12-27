@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senet Lunar Clock | Forgotten Wisdom</title>
+<style>
+:root{color-scheme:dark;--bg:#0f0c20;--panel:#17152c;--ink:#eee5d2;--muted:#aaa3c5;--gold:#d6b45c;--violet:#b19cd9;--line:#51466d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#30264f 0,#100e20 58%,#090912 100%);color:var(--ink);font-family:Georgia,serif;min-height:100vh;padding:24px}
+main{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.back{color:var(--violet);text-decoration:none}.back:hover{text-decoration:underline}
+h1{font-size:clamp(2rem,5vw,3.4rem);color:var(--violet);margin:18px 0 8px;text-shadow:0 0 18px #b19cd944}.intro{color:#c4bdd8;max-width:800px;line-height:1.6;margin:0 0 22px}
+.panel{background:#111020d9;border:1px solid #75639466;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 12px 34px #0005}
+.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.controls button,.controls input{background:#292342;color:var(--ink);border:1px solid #756394;border-radius:9px;padding:10px 13px;font:inherit}.controls button{cursor:pointer}.controls button:hover,.controls button.active{background:#554174;border-color:var(--gold)}.controls input{accent-color:var(--gold)}label{color:var(--muted);font-size:.92rem}.time{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:15px}.stat{background:#211d35;border-radius:10px;padding:12px}.stat small{display:block;color:var(--muted);margin-bottom:5px}.stat strong{font-size:1.15rem;color:#f1d58c}
+.views{display:grid;grid-template-columns:1fr;gap:14px}.views.both{grid-template-columns:repeat(2,minmax(0,1fr))}.board-wrap{background:#0b0b16;border:1px solid #51466d;border-radius:14px;padding:12px;min-width:0}.board-wrap h2{text-align:center;color:var(--violet);font-size:1.1rem;letter-spacing:.08em}.board{width:100%;height:auto;display:block}.legend{color:var(--muted);font-size:.9rem;line-height:1.5;margin:12px 2px 2px}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.details h3{color:var(--gold);margin:0 0 8px}.details p,.details li{line-height:1.55;color:#c9c2d9}.details ul{padding-left:20px;margin:8px 0}
+details{border-top:1px solid #51466d;padding:14px 0}summary{cursor:pointer;color:var(--gold);font-size:1.05rem}details p{color:#c9c2d9;line-height:1.65;max-width:900px}
+footer{text-align:center;color:#77718a;padding:28px 0 8px;font-size:.9rem}footer a{color:var(--violet)}
+@media(max-width:720px){body{padding:14px}.views.both{grid-template-columns:1fr}.time{margin-left:0;width:100%}.panel{padding:13px}}
+</style>
+</head>
+<body><main>
+<div class="top"><a class="back" href="../">← Forgotten Wisdom</a><span style="color:#8e86a7">AN INTERPRETIVE ASTRONOMICAL REGISTER</span></div>
+<h1>☾ Senet Lunar Clock</h1>
+<p class="intro">A browser-based exploration of the 30-square Senet path, the lunar month, decans, the five epagomenal days, and the Game of Twenty Squares. The boards provide a shared visual language for an explicitly modern interpretive model—not a claim that an ancient Egyptian clock has been recovered.</p>
+<section class="panel">
+<div class="controls" aria-label="Clock controls">
+<button id="front" class="active">Senet · 30</button><button id="back">Twenty Squares · 20</button><button id="both">Both boards</button>
+<button id="pause">▶ Start</button><button id="now">Now</button><button id="prev">− 1 day</button><button id="next">+ 1 day</button>
+<label for="datetime">Set UTC time</label><input id="datetime" type="datetime-local">
+<span class="time" id="time"></span>
+</div>
+<div class="stats" id="stats"></div>
+</section>
+<div id="views" class="views">
+<section class="board-wrap" id="frontWrap"><h2>FRONT · 30-SQUARE SENET PATH</h2><svg id="frontBoard" class="board" viewBox="0 0 900 610" role="img" aria-label="Thirty-square Senet board with lunar day marker"></svg><p class="legend">The Moon marker advances through the 30-square register. Three rows are interpreted as three ten-day periods.</p></section>
+<section class="board-wrap" id="backWrap" hidden><h2>BACK · GAME OF TWENTY SQUARES</h2><svg id="backBoard" class="board" viewBox="0 0 700 610" role="img" aria-label="Twenty-square board with zodiac block and interpretive tail"></svg><p class="legend">Twelve zodiac cells plus a three-house and five-epagomenal tail: 12 + 3 + 5 = 20. This tail interpretation is a modern overlay.</p></section>
+</div>
+<section class="panel details">
+<div><h3>Reading the register</h3><ul><li><b>Lunar day:</b> estimated day within a synodic month.</li><li><b>Decan:</b> one of three ten-degree divisions within a zodiac sign.</li><li><b>Planetary hour:</b> approximate Chaldean sequence and equal-hour model.</li><li><b>Epagomenal days:</b> five year-end days named for Osiris, Horus the Elder, Set, Isis, and Nephthys.</li></ul></div>
+<div><h3>Historical boundary</h3><p>Senet is an ancient Egyptian board game, and Egyptian timekeeping included lunar months, decans, and five epagomenal days. The Bremner-Rhind papyrus preserves a myth in which Thoth wins five days from the Moon. The specific mapping of board squares to lunar days, zodiac signs, planets, and the tail is the design of this modern instrument.</p></div>
+</section>
+<section class="panel">
+<h2 style="color:var(--violet);margin-top:0">Method & limitations</h2>
+<details open><summary>What is calculated?</summary><p>The lunar day uses a fixed reference new-moon epoch (2000-01-06 18:14 UTC) and the mean synodic month (29.530588853 days). It is a simple cycle estimate, not a prediction of local first-crescent visibility. Planet positions use linear mean-longitude rates, sufficient only for a symbolic sign/decan display; they are not an ephemeris and should not be used for precise astronomy or astrology.</p></details>
+<details><summary>What is interpretive?</summary><p>The 30 Senet squares are aligned one-to-one with lunar-month days; the 12 zodiac signs and seven classical planets are added as a Hellenistic layer; the Game of Twenty Squares tail is read as three lunar weeks plus five epagomenal days. Aries is used as the first zodiac cell by convention. These correspondences are not presented as established pharaonic Egyptian practice.</p></details>
+<details><summary>Planetary hours</summary><p>This display uses an equal 12-hour daytime / 12-hour nighttime approximation anchored to the weekday. Historical planetary hours divide actual daylight and darkness into twelve unequal seasonal hours and depend on location. The current model is intentionally simplified.</p></details>
+<details><summary>Sources named in the desktop project</summary><p>Timothy Kendall, <i>Passing Through the Netherworld</i> (1978); Peter A. Piccione, <i>The Historical Development of the Game of Senet</i> (1990); Richard A. Parker, <i>The Calendars of Ancient Egypt</i> (1950); the Bremner-Rhind Papyrus (BM 10188); Plutarch, <i>De Iside et Osiride</i> 12; and Metropolitan Museum of Art object 01.4.1a. These are starting points for further research, not citations for every modern mapping in this interface.</p></details>
+</section>
+<footer>Forgotten Wisdom · <a href="https://github.com/ceriu5/forgotten-wisdom">Open project source on GitHub</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'], gods=['Osiris','Horus Elder','Set','Isis','Nephthys'], planets=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn'], colors={Sun:'#ffd75e',Moon:'#e3e6ef',Mercury:'#7fd4ff',Venus:'#ff8dcc',Mars:'#ff6666',Jupiter:'#ffb45c',Saturn:'#b79aff'}, data={Sun:[280.46,.9856474],Moon:[218.32,13.176396],Mercury:[252.25,4.092334],Venus:[181.98,1.60213],Mars:[355.43,.524039],Jupiter:[34.35,.083091],Saturn:[50.08,.033459]};
+const epoch=Date.UTC(2000,0,6,18,14), synodic=29.530588853, j2000=Date.UTC(2000,0,1,12), chaldean=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon'],dayRuler=['Moon','Mars','Mercury','Jupiter','Venus','Saturn','Sun'];
+let t=Date.now(),running=false,timer=null,view='front';
+const fmt=n=>String(n).padStart(2,'0'), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function calc(){let age=((t-epoch)/86400000%synodic+synodic)%synodic,day=Math.max(1,Math.min(30,Math.floor(age)+1)),week=Math.ceil(day/10),d=new Date(t),ep=d.getUTCMonth()===8&&d.getUTCDate()>=6&&d.getUTCDate()<=10?d.getUTCDate()-5:0;
+let pos={};for(let p of planets){let lon=((data[p][0]+data[p][1]*(t-j2000)/86400000)%360+360)%360;pos[p]={lon,sign:Math.floor(lon/30),decan:Math.floor(lon%30/10)+1};}
+let hour=d.getUTCHours()+d.getUTCMinutes()/60,idx=hour>=6&&hour<18?Math.floor(hour-6):12+Math.floor((hour>=18?hour-18:hour+6));let base=dayRuler[(d.getUTCDay()+6)%7],ruler=chaldean[(chaldean.indexOf(base)+idx)%7];
+return {d,age,day,week,ep,pos,ruler};}
+function svgText(x,y,s,size=18,color='#ddd4ee',anchor='middle',weight='normal'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-family="Georgia" font-weight="'+weight+'">'+esc(s)+'</text>'}
+function rect(x,y,w,h,fill='#1b1930',stroke='#62547f',sw=2,rx=5){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function front(c){let s='<rect width="900" height="610" fill="#0b0b16"/>';let x0=55,y0=38,cw=79,ch=82;
+s+=rect(44,27,812,260,'#111020','#806c9e',3,9);
+for(let n=1;n<=30;n++){let r=n<=10?0:n<=20?1:2,col=n<=10?n-1:n<=20?20-n:n-21,x=x0+col*cw,y=y0+r*ch,active=n===c.day;s+=rect(x,y,cw-5,ch-5,active?'#514022':'#211c36',active?'#f2cc65':'#62547f',active?4:1,4);s+=svgText(x+8,y+19,n,13,'#aaa0c5','start','bold');if(active){s+='<circle cx="'+(x+37)+'" cy="'+(y+42)+'" r="20" fill="#e8e6df" stroke="#fff4c8" stroke-width="3"/>'+svgText(x+37,y+48,'☾',25,'#28243a');}}
+s+=svgText(450,318,'ZODIAC REGISTER · PLANETARY POSITIONS',18,'#a99bda','middle','bold');
+let zw=65,zx=60,zy=335;for(let i=0;i<12;i++){let x=zx+i*zw;s+=rect(x,zy,zw-3,55,'#2a203d','#8569b2',1,3)+svgText(x+8,zy+16,i+1,11,'#a89dbd','start')+svgText(x+30,zy+38,signs[i].slice(0,3),14,'#c4b4f1');}
+for(let p of planets){let a=c.pos[p],x=zx+a.sign*zw+31,y=zy+74+(a.decan-1)*18;let j=planets.indexOf(p);x+=((j%2)*8-4);s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+colors[p]+'" stroke="#100e20" stroke-width="1"/>'+svgText(x+10,y+4,p.slice(0,2)+' d'+a.decan,11,colors[p],'start','bold');}
+s+=svgText(450,465,'EPAGOMENAL DAYS · THE FIVE UPON THE YEAR',17,'#d6b45c','middle','bold');
+for(let i=0;i<5;i++){let x=180+i*110;s+=rect(x,480,100,62,c.ep===i+1?'#59471e':'#29223b',c.ep===i+1?'#f2cc65':'#8a7445',c.ep===i+1?4:1,4)+svgText(x+50,505,gods[i],14,'#ead7a4')+svgText(x+50,526,String(i+1),12,'#bca879');if(c.ep===i+1)s+=svgText(x+50,470,'★',19,'#f2cc65');}
+s+=svgText(450,584,'THREE TEN-DAY PERIODS · CURRENT PERIOD '+c.week,15,'#a99bda');$('frontBoard').innerHTML=s;}
+function back(c){let s='<rect width="700" height="610" fill="#0b0b16"/>',x0=115,y0=48,w=115,h=92;
+s+=rect(100,32,500,294,'#111020','#806c9e',3,9);
+for(let i=0;i<12;i++){let col=i%4,row=Math.floor(i/4),x=x0+col*w,y=y0+row*h,a=signs[i];s+=rect(x,y,w-5,h-5,'#2a203d','#8569b2',1,4)+svgText(x+10,y+18,i+1,12,'#a89dbd','start')+svgText(x+55,y+53,a,16,'#d1c1f4');let ps=planets.filter(p=>c.pos[p].sign===i);ps.forEach((p,j)=>s+='<circle cx="'+(x+23+j*18)+'" cy="'+(y+76)+'" r="6" fill="'+colors[p]+'"/>');}
+s+=svgText(350,367,'INTERPRETIVE TAIL · 3 + 5',17,'#d6b45c','middle','bold');
+for(let i=0;i<8;i++){let x=115+i*59,active=i<3&&i+1===c.week,ep=i>=3&&c.ep===i-2;s+=rect(x,390,55,100,active||ep?'#59471e':'#29223b',active||ep?'#f2cc65':'#8a7445',active||ep?4:1,4)+svgText(x+27,414,i<3?'H'+(i+1):'E'+(i-2),13,'#ead7a4')+svgText(x+27,453,i<3?'HOUSE':gods[i-3].split(' ')[0],i<3?11:10,'#c8b88d');}
+s+=svgText(350,535,'ROSETTE / BRIDGE',15,'#a99bda')+svgText(350,562,'12 zodiac cells + 3 houses + 5 days = 20',14,'#c9c0dc');$('backBoard').innerHTML=s;}
+function render(){let c=calc(),d=c.d;$('time').textContent=d.toISOString().replace('T',' ').slice(0,16)+' UTC';$('datetime').value=fmt(d.getUTCFullYear())+'-'+fmt(d.getUTCMonth()+1)+'-'+fmt(d.getUTCDate())+'T'+fmt(d.getUTCHours())+':'+fmt(d.getUTCMinutes());$('stats').innerHTML=[['Lunar day',c.day+' / 30'],['Lunar age',c.age.toFixed(2)+' days'],['Lunar third',c.week+' / 3'],['Planetary hour',c.ruler],['UTC weekday',d.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'})],['Epagomenal',c.ep?gods[c.ep-1]+' · '+c.ep:'Outside window']].map(a=>'<div class="stat"><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('');front(c);back(c);$('frontWrap').hidden=view==='back';$('backWrap').hidden=view==='front';$('views').classList.toggle('both',view==='both');['front','back','both'].forEach(v=>$(v).classList.toggle('active',view===v));}
+function setView(v){view=v;render()}function toggle(){running=!running;$('pause').textContent=running?'Ⅱ Pause':'▶ Start';if(running){timer=setInterval(()=>{t+=60000;render()},1000)}else clearInterval(timer)}
+$('front').onclick=()=>setView('front');$('back').onclick=()=>setView('back');$('both').onclick=()=>setView('both');$('pause').onclick=toggle;$('now').onclick=()=>{t=Date.now();render()};$('prev').onclick=()=>{t-=86400000;render()};$('next').onclick=()=>{t+=86400000;render()};$('datetime').onchange=e=>{let v=Date.parse(e.target.value+'Z');if(Number.isFinite(v)){t=v;render()}};
+render();
+</script></body></html>
