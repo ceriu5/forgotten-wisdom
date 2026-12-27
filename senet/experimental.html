@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senet Experimental Observatory | Forgotten Wisdom</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#131b2b;--panel2:#182338;--line:#34445d;--ink:#edf2fa;--muted:#a6b4c9;--gold:#dfbd78;--blue:#8ab9e8;--green:#8bd1b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#293652 0,#0b1120 48%,var(--bg) 85%);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:28px 20px 64px}a{color:var(--gold)}a:hover{color:#ffe3a2}
+header{padding:12px 0 22px}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.04em;margin:10px 0}h2{font-size:1.2rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px;color:var(--gold)}
+p{color:var(--muted);margin:8px 0}.lead{max-width:850px;font-size:1.05rem}.toplinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:.9rem}
+.panel{background:linear-gradient(145deg,#172238ed,#101827f2);border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0;box-shadow:0 14px 38px #0003}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metric,.tile{background:#0b1322;border:1px solid #34445d;border-radius:12px;padding:14px;min-width:0}
+.metric .value{font-size:1.45rem;font-weight:700;letter-spacing:-.02em}.metric .label,.hint{font-size:.8rem;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #50617c;background:#09111f;color:var(--ink);font:inherit}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}button{padding:10px 15px;border-radius:9px;border:1px solid #647a9b;background:#273750;color:var(--ink);font:inherit;cursor:pointer}button.primary{background:#57472b;border-color:#a88a50}button:hover{filter:brightness(1.15)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:.75rem;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{display:block;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:var(--gold)}.tile p{font-size:.88rem}
+.status{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1322;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--muted);font-size:.85rem}
+iframe{display:block;width:100%;height:3000px;border:1px solid var(--line);border-radius:12px;background:#0d1020}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.85rem}
+@media(max-width:650px){main{padding:16px 12px 40px}.panel{padding:13px}iframe{height:3900px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">Forgotten Wisdom · Research instrument</div>
+<h1>Senet Experimental Observatory</h1>
+<p class="lead">A single workspace for testing the astronomical ideas behind the Senet board, the reverse Twenty Squares board, lunar time, and Egyptian decanal traditions. Calculated sky data, historical evidence, and experimental interpretations are kept visibly distinct.</p>
+<div class="toplinks"><a href="index.html">Main Senet Lunar Clock</a><a href="history.html">Historical background</a><a href="research.html">Research directions</a><a href="https://github.com/ceriu5/forgotten-wisdom">Project repository</a></div>
+</header>
+
+<section class="panel">
+<h2>Sky & time reference</h2>
+<div class="grid">
+<div class="metric"><div class="label">Current UTC</div><div class="value" id="utc">—</div><div class="hint">Coordinated Universal Time</div></div>
+<div class="metric"><div class="label">Eastern time</div><div class="value" id="eastern">—</div><div class="hint">America/New_York · EST or EDT</div></div>
+<div class="metric"><div class="label">Observer local time</div><div class="value" id="local">—</div><div class="hint" id="zone">Browser time zone</div></div>
+<div class="metric"><div class="label">Published ephemeris</div><div class="value" id="freshness">Checking…</div><div class="hint" id="freshnessNote">Last observation and retrieval are reported separately.</div></div>
+</div>
+<p class="hint">The clocks show the current moment. Ephemeris observation time is a separate timestamp and may be older than the current clock.</p>
+</section>
+
+<section class="panel">
+<h2>Quick JPL Horizons request</h2>
+<p>Choose an observer and target, then open a one-minute topocentric Horizons request directly. This does not change the published GitHub dataset. Save the returned response and import it in the research workbench below.</p>
+<div class="controls">
+<div><label for="target">Solar-system target</label><select id="target"><option value="301">Moon</option><option value="10">Sun</option><option value="199">Mercury</option><option value="299">Venus</option><option value="499">Mars</option><option value="599">Jupiter</option><option value="699">Saturn</option></select></div>
+<div><label for="when">Observation time (UTC)</label><input id="when" type="datetime-local"></div>
+<div><label for="lat">Latitude (degrees)</label><input id="lat" type="number" step=".0001" value="26.0"></div>
+<div><label for="lon">Longitude (east-positive degrees)</label><input id="lon" type="number" step=".0001" value="32.65"></div>
+<div><label for="elev">Elevation (metres)</label><input id="elev" type="number" step="1" value="0"></div>
+</div>
+<div class="actions"><button class="primary" id="openJpl">Open JPL request</button><button id="setNow">Set current UTC</button><button id="setEgypt">Egypt comparison site</button><button id="setTampa">Tampa reference coordinates</button></div>
+<div class="status" id="requestStatus">Ready. Default observer is an illustrative Egyptian comparison location (26.0° N, 32.65° E), not a claimed ancient observatory.</div>
+<p class="hint">JPL Horizons is the ephemeris source. Longitude is east-positive; elevation is converted from metres to kilometres. The request uses UT, ICRF, airless apparent coordinates, and observer-table quantities for right ascension/declination and azimuth/elevation. Fixed stars are not included in this planetary request.</p>
+</section>
+
+<section class="panel">
+<h2>Experimental instruments</h2>
+<div class="tiles">
+<a class="tile" href="#workbench"><span class="pill">Workbench</span><h3>Integrated research workbench</h3><p>JPL data loading and import, observer settings, board mapping, CSV provenance, and field observation records.</p></a>
+<a class="tile" href="index.html"><span class="pill">Reference clock</span><h3>Senet Lunar Clock</h3><p>The main lunar-clock experience. Kept separate from experimental models.</p></a>
+<a class="tile" href="history.html"><span class="pill">Evidence</span><h3>Historical background</h3><p>Historical sources and context for Senet, Egyptian timekeeping, and the board tradition.</p></a>
+<a class="tile" href="research.html"><span class="pill">Hypotheses</span><h3>Research directions</h3><p>Open questions and proposed relationships to test rather than assume.</p></a>
+</div>
+</section>
+
+<section class="panel">
+<h2>Research registers · working hypotheses</h2>
+<div class="grid">
+<div class="metric"><div class="value">30</div><h3>Senet squares</h3><p>Test the board as a 30-position register. A proposed 12 + 18 arrangement is an experimental mapping, not an established historical interpretation.</p></div>
+<div class="metric"><div class="value">20</div><h3>Twenty Squares reverse</h3><p>Explore the reverse board independently. Proposed overlays involving zodiac signs, houses, and epagomenal days require separate evidence.</p></div>
+<div class="metric"><div class="value">36 → 18</div><h3>Decan register</h3><p>Compare 36 decans with an 18-position paired representation. Pairing rules must be explicit and tested against dated star observations.</p></div>
+</div>
+<p class="hint">No board square is automatically assigned a live celestial object here. A mapping becomes useful only when its assumptions, epoch, observer, and residual error can be inspected.</p>
+</section>
+
+<section class="panel" id="workbench">
+<h2>Full research workbench</h2>
+<p>The existing experimental model is embedded below so its current instruments remain available while this observatory becomes the unified entry point. It remains independently accessible as well.</p>
+<p><a href="research-model.html" target="_blank" rel="noopener">Open the workbench in its own tab ↗</a></p>
+<iframe src="research-model.html" title="Existing Senet experimental astronomical research workbench" loading="lazy"></iframe>
+</section>
+
+<section class="panel">
+<h2>Interpretation rules</h2>
+<ul class="hint">
+<li><b>Observed:</b> measurements made in the field, with instrument, time, location, calibration, and uncertainty recorded.</li>
+<li><b>Calculated:</b> ephemerides and coordinate transformations from named astronomical sources and explicit settings.</li>
+<li><b>Historical evidence:</b> claims supported by dated objects, texts, or scholarly sources.</li>
+<li><b>Experimental hypothesis:</b> a proposed relationship between boards, decans, lunar cycles, zodiacal divisions, or time units. It is not promoted to historical fact by a visual fit alone.</li>
+<li>Ancient Egyptian seasonal hours were unequal divisions of daylight and night. Modern equal-hour overlays must not be presented as historical Egyptian practice.</li>
+<li>Heliacal rising, meridian transit, and ordinary altitude/azimuth observations are different phenomena and must not be conflated.</li>
+</ul>
+</section>
+<footer>Senet Experimental Observatory · <a href="https://github.com/ceriu5/forgotten-wisdom">Forgotten Wisdom source repository</a>. The main Senet clock and original research pages are preserved.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function fmt(d,zone,opts){return new Intl.DateTimeFormat(undefined,{timeZone:zone,...opts}).format(d)}
+function tick(){const d=new Date();$('utc').textContent=fmt(d,'UTC',{year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});$('eastern').textContent=fmt(d,'America/New_York',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZoneName:'short'});$('local').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('zone').textContent='Observer browser zone: '+Intl.DateTimeFormat().resolvedOptions().timeZone}
+function localInputUTC(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+$('when').value=localInputUTC();tick();setInterval(tick,1000);
+$('setNow').onclick=()=>{$('when').value=localInputUTC();$('requestStatus').textContent='Observation time set to the current UTC minute.'};
+$('setEgypt').onclick=()=>{$('lat').value='26.0';$('lon').value='32.65';$('elev').value='0';$('requestStatus').textContent='Egypt comparison site selected: 26.0° N, 32.65° E.'};
+$('setTampa').onclick=()=>{$('lat').value='27.9506';$('lon').value='-82.4572';$('elev').value='0';$('requestStatus').textContent='Tampa reference coordinates selected (approximate city-centre coordinates). Verify the observer position before use.'};
+$('openJpl').onclick=()=>{try{if(!$('when').value)throw Error('Choose an observation time.');const start=new Date($('when').value+':00Z');if(!Number.isFinite(start.getTime()))throw Error('Invalid UTC date/time.');const stop=new Date(start.getTime()+60000),f=d=>d.toISOString().replace('T',' ').slice(0,19);const p={format:'text',COMMAND:"'"+$('target').value+"'",OBJ_DATA:"'NO'",MAKE_EPHEM:"'YES'",EPHEM_TYPE:"'OBSERVER'",CENTER:"'coord@399'",COORD_TYPE:"'GEODETIC'",SITE_COORD:"'"+$('lon').value+","+$('lat').value+","+(Number($('elev').value||0)/1000)+"'",START_TIME:"'"+f(start)+"'",STOP_TIME:"'"+f(stop)+"'",STEP_SIZE:"'1m'",QUANTITIES:"'1,4'",ANG_FORMAT:"'DEG'",CSV_FORMAT:"'YES'",TIME_TYPE:"'UT'",REF_SYSTEM:"'ICRF'",APPARENT:"'AIRLESS'"};const url='https://ssd.jpl.nasa.gov/api/horizons.api?'+new URLSearchParams(p).toString();const w=window.open(url,'_blank');$('requestStatus').textContent=w?'JPL Horizons request opened. Save the returned text, then import it in the workbench below.':'The browser blocked the new tab. Allow pop-ups and try again.'}catch(e){$('requestStatus').textContent='Could not create request: '+e.message}};
+(async()=>{try{const r=await fetch('data/horizons-latest.json?cache='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();const obs=new Date(d.datetime_utc),got=new Date(d.fetched_at_utc);$('freshness').textContent=Number.isFinite(obs.getTime())?fmt(obs,'UTC',{month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})+' UTC':'Available';$('freshnessNote').textContent='Observation: '+d.datetime_utc+' · Retrieved: '+d.fetched_at_utc+' · '+d.target_name+' · JPL Horizons';}catch(e){$('freshness').textContent='Unavailable';$('freshnessNote').textContent='Could not read the published dataset: '+e.message}})();
+</script>
+</body></html>
