@@ -52,6 +52,49 @@ main{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem}a{color:var(--accen
 <p><strong>Proposal:</strong> Senet and Twenty Squares on opposite faces of a box may have been deliberately paired.</p>
 <p><strong>Evidence needed:</strong> a catalogue of double-sided boards with date, findspot, materials, inscriptions, and storage context; confirmation that both games occur on the same object rather than being inferred from fragments.</p>
 <p><strong>Test:</strong> compare physical design and archaeological context. Possible explanations include convenience, status, cultural exchange, or a shared symbolic programme; do not assume the last.</p>
+
+<h2>Research: Multi-scale astronomical clock experiment</h2>
+<p><strong>Purpose:</strong> test whether the 30-square Senet register and the reverse Game of Twenty can serve as a compact display for several related astronomical and temporal scales. This is an experimental model, not a claim that the ancient boards were used as astronomical calculators.</p>
+<div class="note"><strong>Working architecture:</strong> retain all 36 decans in the underlying data model, while testing a 30-position display organized as 12 + 18. In this proposal, the 18 positions may represent half of the 36-decan cycle (36 ÷ 2 = 18), and may also be examined as two groups of nine in a two-player reading. These are project hypotheses, not established historical interpretations.</div>
+<h3>Numerical scales to compare</h3>
+<ul>
+<li><strong>36-part register:</strong> the complete decanal cycle under investigation.</li>
+<li><strong>18-part register:</strong> a proposed compressed representation of 36, with each position potentially standing for a pair of decans. The pairing rule must be tested rather than assumed.</li>
+<li><strong>30-square Senet display:</strong> proposed as 12 zodiacal reference positions plus 18 additional positions. The exact placement and reading path remain open questions.</li>
+<li><strong>Two-player reading:</strong> test whether the 18 positions can be meaningfully divided into 9 + 9. Do not infer astronomical meaning from piece counts alone; document archaeological variation in Senet sets.</li>
+<li><strong>20-square reverse:</strong> preserve the proposed 12 + 3 + 5 interpretation as a separate overlay to compare with the 30-square face.</li>
+</ul>
+<h3>Clock intervals to model</h3>
+<p>Compare several scales against the same astronomical observations. The arithmetic is exact; its historical interpretation is not yet established.</p>
+<ul>
+<li><strong>40-minute scale:</strong> 18 intervals total 720 minutes (12 modern clock hours); 36 intervals total 1,440 minutes (24 modern clock hours).</li>
+<li><strong>10-minute scale:</strong> 72 intervals total 720 minutes; 144 intervals total 1,440 minutes.</li>
+<li><strong>Seasonal-hour scale:</strong> calculate twelve unequal hours of daylight and twelve unequal hours of night from local sunrise and sunset. Do not substitute fixed 60-minute hours for historical seasonal hours.</li>
+<li><strong>Observed-star scale:</strong> calculate actual rising, setting, and meridian-transit events for candidate stars. These events must drive the astronomical marker; they should not be forced to advance at a constant 40-minute rate.</li>
+</ul>
+<p><strong>Historical caution:</strong> a roughly 40-minute interval appears in discussions of decanal timekeeping, but it must be defined precisely against the relevant source and mechanism. It is not safe to treat it as a universal fixed Egyptian night-hour or as proof of a 36-step, 40-minute clock. The experiment should test this relationship against reconstructed skies and primary evidence.</p>
+<h3>Digital model: independent moving layers</h3>
+<ol>
+<li><strong>Calendar layer:</strong> advance the 30-square date marker according to the selected calendar model. Keep civil-calendar, lunar-month, and observational-crescent models separate.</li>
+<li><strong>Decan layer:</strong> retain 36 individually identified data slots, with uncertain ancient-to-modern star identifications explicitly marked.</li>
+<li><strong>Compressed board layer:</strong> display the proposed 12 + 18 arrangement and allow alternative pairings of the 36 decans to be tested without changing the underlying catalogue.</li>
+<li><strong>Time layer:</strong> provide independent 40-minute, 10-minute, and seasonal-hour readouts. Each is a selectable hypothesis, not a claim that all describe the same historical mechanism.</li>
+<li><strong>Sky layer:</strong> calculate star and planetary coordinates for a chosen date, time, location, and historical epoch. Show altitude, azimuth, rising/setting, and meridian transit where applicable.</li>
+<li><strong>Reverse-board layer:</strong> display the 20-square face alongside the Senet face so proposed correspondences can be compared without silently merging their numbering systems.</li>
+</ol>
+<h3>Observation protocol and falsification</h3>
+<ul>
+<li>Begin with a known observing location near the historical Egyptian latitude (for example, approximately 26° N), then allow a modern observer location to be selected independently.</li>
+<li>Use a modern astronomical ephemeris or validated astronomy library for coordinates and event times; record the source, version, coordinate frame, and epoch.</li>
+<li>Test several historical epochs because precession changes stellar coordinates relative to the equinox and zodiac.</li>
+<li>For heliacal visibility, include solar elongation, star brightness, atmospheric extinction, horizon altitude, and local conditions. A geometric rising time alone is not a heliacal-rising prediction.</li>
+<li>Compare predicted events with published Egyptian star tables and securely identified astronomical ceilings. Record mismatches as well as matches.</li>
+<li>Reject or revise a mapping if it requires arbitrary rearrangement, fails across dates or latitudes, or conflicts with securely dated evidence.</li>
+</ul>
+<h3>What would count as a result?</h3>
+<p>A useful result is not simply that 36, 72, 144, 30, and 20 can be related arithmetically. A stronger result would show that a specified board mapping predicts repeatable, independently measurable stellar or temporal relationships better than alternative mappings. Keep three labels visible in the software: <strong>historically attested</strong>, <strong>astronomically calculated</strong>, and <strong>project hypothesis</strong>.</p>
+<p><strong>First milestone:</strong> build a 36-entry decan data register and a 30-square display that can switch between candidate mappings. Add the clock scales only as independent overlays. Do not add zodiacal forecasting until the astronomical position layer has been validated.</p>
+
 <h2>Practical research roadmap</h2>
 <ol>
 <li><strong>Artefact catalogue:</strong> museum number, date range, provenance, dimensions, board face(s), markings, pieces, and source URL.</li>
