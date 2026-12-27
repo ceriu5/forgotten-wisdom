@@ -51,7 +51,10 @@ const dateKey=Object.keys(parsed[0]).find(k=>/date/i.test(k));if(!dateKey)throw 
 let added=[];
 for(const r of parsed){
 const stamp=String(r[dateKey]||'').trim();
-const dm=stamp.match(/^(\\d{4})-([A-Za-z]{3})-(\\d{2})\\s+(\\d{2}):(\\d{2})(?::(\\d{2}(?:\\.\\d+)?))?/);\nconst months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};\nconst date=dm?new Date(Date.UTC(Number(dm[1]),months[dm[2]],Number(dm[3]),Number(dm[4]),Number(dm[5]),Number(dm[6]||0))):new Date(stamp);\nif(!Number.isFinite(date.getTime()))throw Error('Could not parse Horizons UTC date: '+stamp);
+const dm=stamp.match(/^(\d{4})-([A-Za-z]{3})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}(?:\.\d+)?))?/);
+const months={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const date=dm?new Date(Date.UTC(Number(dm[1]),months[dm[2]],Number(dm[3]),Number(dm[4]),Number(dm[5]),Number(dm[6]||0))):new Date(stamp);
+if(!Number.isFinite(date.getTime()))throw Error('Could not parse Horizons UTC date: '+stamp);
 for(const [key,val] of Object.entries(r)){
 if(key===dateKey||val===''||!Number.isFinite(Number(val)))continue;
 const label=key.replace(/_/g,' ').replace(/\s+/g,' ').trim();
