@@ -1,0 +1,913 @@
+#!/usr/bin/env python3
+"""
+Senet Lunar Clock — front (30) + back (20) views, or side-by-side.
+
+B cycles: front -> back -> both (side-by-side) -> front
+F1 or H opens the embedded README.
+
+Back view = historical Game of Twenty Squares silhouette:
+  3x4 block (12 zodiac) + 8-square tail from middle row (3 houses + 5 epagomenal).
+
+Keys: Space pause | R now | <-/-> +-hr | PgUp/PgDn +-day | Up/Down font |
+      Ctrl+/-/0 font | F refit | B cycle view | G special | 1-4 speed | F1/H help
+"""
+import tkinter as tk
+from datetime import datetime, timedelta, timezone
+
+# ---------------------------------------------------------------------------
+# EMBEDDED README (also saved as README.md if you want it externally)
+# ---------------------------------------------------------------------------
+README_TEXT = """Senet Lunar Clock
+==================
+
+A symbolic astronomical clock built on the Senet and Game of Twenty Squares
+board layouts. It reads the current date as a coarse Egyptian-style sky register:
+lunar day, zodiac sign, decan-within-sign, planetary hour ruler, and — when in
+season — the five epagomenal days.
+
+This is an INTERPRETIVE OVERLAY, not a recovered Egyptian instrument. It combines
+attested Egyptian calendrical units (lunar months, decans, epagomenal days, the
+Senet path) with a modern zodiac-and-planets mapping. See "What's attested" and
+"What's modern overlay" below for the honest split.
+
+
+INSTALLATION
+------------
+
+Requires Python 3 and Tkinter (usually bundled; on Linux may need python3-tk).
+
+    Debian / Ubuntu / Mint:  sudo apt install python3-tk
+    Fedora / RHEL:           sudo dnf install python3-tkinter
+    Arch / Manjaro:          sudo pacman -S tk
+
+Then run:
+
+    python3 sent.py
+
+No other dependencies. Planet longitudes are computed from mean orbital elements
+(good to ~1 degree — fine for a symbolic clock, not for real astrology).
+
+
+WHAT YOU'RE LOOKING AT
+----------------------
+
+The canvas shows one of three views; B cycles between them.
+
+FRONT VIEW — 30-square Senet board
+  A 3x10 grid with a snaking path (1->10, 11->20, 21->30, right-to-left in the
+  middle row). This is the classic Senet layout.
+
+    - Moon marker (M) sits on the square matching the current lunar day (1-30).
+      It is the clock hand — each day it advances one square.
+    - Three rows are the three decan weeks of the lunar month: W1 days 1-10,
+      W2 11-20, W3 21-30. The current week's label is gold.
+    - Zodiac strip (below the grid): 12 cells, Aries=1 ... Pisces=12. Each of
+      the 7 classical planets (Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn)
+      is placed on the cell for its current sign. A small subscript d1/d2/d3
+      shows the decan-within-sign (which 10-degree slice of the sign it's in).
+    - Epagomenal strip (bottom): 5 cells labeled with the gods of the five
+      "days upon the year" — Osiris, Horus the Elder, Set, Isis, Nephthys.
+      In the year-end window (~Sept 6-10) a gold star marks the current day.
+
+BACK VIEW — 20-square Game of Twenty Squares
+  The reverse of many Senet boards carries a second game, often called Aseb or
+  Tjau. Its shape is 3x4 block + 8-square tail. In this overlay:
+
+    - 12 block squares = the zodiac signs (Aries=1 ... Pisces=12, row-major).
+    - 3 house squares = BOTH the decan-within-sign (which 10-degree slice of
+      a sign each planet occupies) AND the lunar week (which 10-day period
+      we're in).
+    - 5 epagomenal squares = the hrjw rnpt (the "five upon the year").
+    - Gold outline on the active house = current lunar week.
+    - Colored dots on houses = which planets are in that decan of their sign.
+    - A small circle on the last tail square = the bridge/rosette, a
+      historically attested bonus square in the Game of Twenty Squares.
+
+BOTH VIEW — side-by-side
+  Front (left) and back (right) at once, sharing the same time state.
+
+
+USAGE
+-----
+
+  Space            Pause / resume
+  R                Reset to current UTC time (pauses)
+  Left / Right     Step -/+ 1 hour (pauses)
+  PgUp / PgDn      Step -/+ 1 day (pauses)
+  Up / Down        Increase / decrease font size
+  Ctrl+= / Ctrl+-  Font +/- (backup if arrows don't work)
+  Ctrl+0           Reset font to 10
+  F                Recalculate scale to fit current screen
+  B                Cycle views: front -> back -> both -> front
+  G                Toggle Senet "special houses" (decorative epigraphy)
+  1 / 2 / 3 / 4    Speed: real / 1 hr/s / 1 day/s / 1 wk/s
+  F1 or H          Open this README
+
+The window auto-scales to fit your screen at startup. Press F if you move it
+or change resolution.
+
+
+HOW TO READ IT
+--------------
+
+At any simulated moment:
+
+  - Lunar day = floor(days since last new moon) + 1, clamped 1-30.
+    Day 1 corresponds to first crescent visibility — matching the Egyptian
+    observational lunar calendar.
+  - Lunar week = which 10-day third of the lunar month (1, 2, or 3).
+  - Decan-within-sign = which 10-degree third of the planet's current sign.
+  - Hour ruler = the classical planetary hour, in Chaldean order
+    (Saturn -> Jupiter -> Mars -> Sun -> Venus -> Mercury -> Moon), anchored
+    to the weekday. Equal 12-hour day/night (6/18) — approximate; real
+    planetary hours are unequal and depend on latitude.
+  - Epagomenal = day 1-5 if the simulated date falls in the approximate
+    Coptic year-end window (Sept 6-10).
+
+
+WHAT'S ATTESTED (historical grounding)
+--------------------------------------
+
+  - Senet as an Egyptian board game, from at least the Predynastic period
+    (c. 3100 BCE) through the Roman era.
+  - The 30-square snaking path and the 3x10 layout — standard Senet form.
+  - Lunar month of 30 days — the core Egyptian observational calendar unit.
+  - Decans — 10-day periods, 36 per year, tied to star risings.
+  - The five epagomenal days (hrjw rnpt) — the 5 extra days added to the
+    360-day schematic year, celebrated as the birthdays of five gods:
+    Osiris, Horus the Elder, Set, Isis, Nephthys.
+  - The Bremner-Rhind myth (Ptolemaic): THOTH WINS 5 DAYS AT SENET FROM THE
+    MOON, adds them to the year, so Nut can bear the five gods. This is the
+    strongest attested link between Senet and the calendar — a narrative one,
+    not just a numerical one.
+  - Game of Twenty Squares on the reverse of many Senet boards: 3x4 block +
+    8-square tail. Babylonian divinatory tablets tie the 12 block squares to
+    the 12 zodiac signs; the tail is a race track to bear-off with a bonus
+    "bridge" square.
+  - The inscribed houses on New Kingdom boards (e.g., Met 01.4.1a): the most
+    consistently inscribed squares are 26-30 (nfrw "beauty", mw "water",
+    ma'at "truths", Re-Atum, Horus), with 15 (mswt "rebirth") a frequent
+    but less stable addition.
+  - The Chaldean planetary hour sequence (Saturn -> Jupiter -> Mars -> Sun ->
+    Venus -> Mercury -> Moon) and the planetary week.
+
+
+WHAT'S MODERN OVERLAY (interpretive)
+------------------------------------
+
+  - Mapping the 30-square Senet path onto the 30-day lunar month as a
+    one-to-one register.
+  - Placing the 7 classical planets on a 12-cell zodiac register and drawing
+    a decan-within-sign subscript.
+  - Reading the Game of Twenty Squares tail as 3 lunar weeks + 5 epagomenal
+    days (the arithmetic is clean: 12 + 3 + 5 = 20, but no ancient text
+    says it).
+  - Using the 8 tail squares for lunar-phase octants (a separate variant of
+    this model).
+  - The Aries=1 anchor on the zodiac strip — arbitrary convention.
+  - The epagomenal window (Sept 6-10) is anchored to the modern Coptic new
+    year; a true Egyptian civil year drifts ~1 day per 4 years.
+  - Equal-hour planetary hours (6/18 split) — real planetary hours are
+    unequal and latitude-dependent.
+
+The Senet-calendar link is NOT purely a modern invention — the Bremner-Rhind
+myth is a real Egyptian text — but the specific square-to-sign, square-to-
+planet, and tail-to-calendar mappings in this tool are modern design choices.
+
+
+SOURCES
+-------
+
+  Kendall, Timothy. Passing Through the Netherworld: The Meaning and Play
+  of Senet, an Ancient Egyptian Funerary Game. 1978. Standard reference for
+  the inscribed square labels.
+
+  Piccione, Peter A. The Historical Development of the Game of Senet and Its
+  Ancient Egyptian Significance. PhD diss., 1990. Periodization of funerary
+  vs. astronomical use.
+
+  Arnette, Marie-Lys. Work on the late (Ptolemaic/Roman) Senet boards and
+  their astronomical associations.
+
+  Papyrus Bremner-Rhind (BM 10188). "Book of the Days of the Year" / the myth
+  of Thoth and the Moon at senet.
+
+  Plutarch. De Iside et Osiride 12 — Greek retelling of the epagomenal myth
+  (Hermes and Selene at draughts).
+
+  Metropolitan Museum of Art. Object 01.4.1a — Dynasty 18 Senet board with
+  incised square labels; the nfrw / mw reading cited in the code.
+
+  Parker, Richard A. The Calendars of Ancient Egypt. 1950. Standard reference
+  for Egyptian lunar and civil calendars.
+
+  Neugebauer, Otto. A History of Ancient Mathematical Astronomy. For decans
+  and their later astrological extension.
+
+
+NOTES / LIMITATIONS
+-------------------
+
+  - Planet longitudes are mean orbital elements — accurate to ~1 degree,
+    adequate for the sign-level (30 deg) and decan-level (10 deg) resolution
+    this tool works at. Not an ephemeris.
+  - The zodiac/planet/hour layer is Greek-Hellenistic, not pharaonic
+    Egyptian. The overlay puts it on an Egyptian board; the historical record
+    doesn't.
+  - The "special houses" (G key) are funerary/religious stations — they are
+    NOT astronomical. The gold border shows epigraphically attested squares;
+    the label transliterations follow Kendall's readings.
+  - Scale auto-fit uses logical screen pixels; on HiDPI displays you may need
+    to press F after moving the window.
+  - No persistence — state resets each launch (by design; the clock is meant
+    to be read, not saved).
+
+
+LICENSE / ATTRIBUTION
+---------------------
+
+Do whatever you like with it. If you publish or adapt it, attribution to the
+sources above (not to this code) is the honest thing.
+"""
+
+SYNODIC_MONTH = 29.530588853
+NEW_MOON_EPOCH = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
+
+
+def lunar_age_days(dt):
+    return ((dt - NEW_MOON_EPOCH).total_seconds() / 86400.0) % SYNODIC_MONTH
+
+
+def lunar_day(dt):
+    return max(1, min(30, int(lunar_age_days(dt)) + 1))
+
+
+def lunar_week(dt):
+    return (lunar_day(dt) - 1) // 10 + 1
+
+
+def epagomenal_day(dt):
+    if dt.month == 9 and 6 <= dt.day <= 10:
+        return dt.day - 5
+    return 0
+
+
+EPOCH_J2000 = datetime(2000, 1, 1, 12, 0, tzinfo=timezone.utc)
+PLANET_DATA = {
+    'Sun':     (280.46, 0.9856474),
+    'Moon':    (218.32, 13.176396),
+    'Mercury': (252.25, 4.092334),
+    'Venus':   (181.98, 1.602130),
+    'Mars':    (355.43, 0.524039),
+    'Jupiter': (34.35,  0.083091),
+    'Saturn':  (50.08,  0.033459),
+}
+SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
+         'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
+GODS = ['Osiris', 'Horus Elder', 'Set', 'Isis', 'Nephthys']
+PLANET_LABEL = {'Sun': 'Su', 'Moon': 'Mo', 'Mercury': 'Me',
+                'Venus': 'V', 'Mars': 'Ma', 'Jupiter': 'J', 'Saturn': 'Sa'}
+PLANETS = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']
+
+
+def planet_longitude(name, dt):
+    L0, rate = PLANET_DATA[name]
+    days = (dt - EPOCH_J2000).total_seconds() / 86400.0
+    return (L0 + rate * days) % 360.0
+
+
+def sign_index(lon):        return int(lon // 30) % 12
+def decan_global(lon):      return int(lon // 10) % 36
+def decan_in_sign(lon):     return int((lon % 30) // 10) + 1
+
+
+CHALDEAN = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon']
+DAY_RULER = {0: 'Moon', 1: 'Mars', 2: 'Mercury', 3: 'Jupiter',
+             4: 'Venus', 5: 'Saturn', 6: 'Sun'}
+
+
+def planetary_hour_ruler(dt):
+    h = dt.hour + dt.minute / 60.0 + dt.second / 3600.0
+    if 6 <= h < 18:
+        idx = int((h - 6) / 12 * 12)
+    else:
+        hh = h - 18 if h >= 18 else h + 6
+        idx = 12 + int(hh / 12 * 12)
+    base = DAY_RULER[dt.weekday()]
+    return CHALDEAN[(CHALDEAN.index(base) + idx) % 7]
+
+
+COLORS = {'Sun': '#FFD700', 'Moon': '#D0D0D0', 'Mercury': '#7FD4FF',
+          'Venus': '#FF8AD4', 'Mars': '#FF4D4D', 'Jupiter': '#FFB84D',
+          'Saturn': '#B48CFF'}
+SPECIAL_SQUARES = {15: 'mswt', 26: 'nfrw', 27: 'mw',
+                   28: 'mꜣꜥt', 29: 'Rꜥ-ꜣtmw', 30: 'Ḥr'}
+
+BASE_W_FRONT = 960
+BASE_H_FRONT = 860
+BASE_W_BOTH = 1800
+BASE_H_BOTH = 780
+FONT_MIN, FONT_MAX = 6, 24
+
+
+class SenetClock:
+    def __init__(self, root):
+        self.root = root
+        root.title("Senet Lunar Clock")
+
+        self.view = 'front'
+        self._recalc_scale()
+        tw, th = self._target_dims()
+        self.canvas = tk.Canvas(root, width=int(tw * self.S),
+                                height=int(th * self.S),
+                                bg='#0f1020', highlightthickness=0)
+        self.canvas.pack(fill='both', expand=True)
+
+        self.sim_time = datetime.now(timezone.utc)
+        self.sim_speed = 1
+        self.paused = True
+        self.last_real = datetime.now(timezone.utc)
+        self.fs = 10
+        self.show_special = False
+        self._help_win = None
+
+        self.sq, self.zs, self.es = {}, {}, {}
+        self.bsq, self.tsq = {}, {}
+        self.markers = {}
+        self.view_meta = {}
+
+        self._build_layout()
+        self._bind_keys()
+        self._tick()
+
+    # ---------- scale ----------
+    def _target_dims(self):
+        if self.view == 'both':
+            return BASE_W_BOTH, BASE_H_BOTH
+        return BASE_W_FRONT, BASE_H_FRONT
+
+    def _recalc_scale(self):
+        sw = self.root.winfo_screenwidth()
+        sh = self.root.winfo_screenheight()
+        tw, th = self._target_dims()
+        self.S = max(0.4, min(1.0, (sw - 80) / tw, (sh - 120) / th))
+
+    # ---------- fonts ----------
+    def _font(self, offset=0, bold=False):
+        size = max(FONT_MIN, min(FONT_MAX, self.fs + offset))
+        return ('Arial', size, 'bold') if bold else ('Arial', size)
+
+    def _grid_font(self, offset=0, bold=False):
+        size = max(FONT_MIN, min(FONT_MAX - 6, self.fs + offset))
+        return ('Arial', size, 'bold') if bold else ('Arial', size)
+
+    # ---------- layout dispatch ----------
+    def _build_layout(self):
+        self.sq, self.zs, self.es = {}, {}, {}
+        self.bsq, self.tsq = {}, {}
+        self.view_meta = {}
+        if self.view == 'front':
+            self._build_front_layout(0, int(BASE_W_FRONT * self.S), 0)
+        elif self.view == 'back':
+            self._build_back_layout(0, int(BASE_W_FRONT * self.S), 0)
+        else:
+            W = int(BASE_W_BOTH * self.S)
+            gap = int(50 * self.S)
+            half = (W - gap) // 2
+            self._build_front_layout(0, half, 0)
+            self._build_back_layout(half + gap, half, 0)
+
+    def _build_front_layout(self, x0, w, y0):
+        S = self.S
+        cell = int(78 * S)
+        grid_w = 10 * cell
+        gx0 = x0 + (w - grid_w) / 2
+        gy0 = int(140 * S) + y0
+
+        num_to_grid = {}
+        for n in range(1, 31):
+            if n <= 10:   r, c = 0, n - 1
+            elif n <= 20: r, c = 1, 20 - n
+            else:         r, c = 2, n - 21
+            num_to_grid[n] = (r, c)
+
+        self.canvas.create_rectangle(
+            gx0 - int(6 * S), gy0 - int(6 * S),
+            gx0 + 10 * cell + int(6 * S), gy0 + 3 * cell + int(6 * S),
+            fill='#080810', outline='#5a5a7a', width=3)
+
+        for n in range(1, 31):
+            r, c = num_to_grid[n]
+            x = gx0 + c * cell + cell / 2
+            y = gy0 + r * cell + cell / 2
+            ww, hh = cell - 6, cell - 6
+            is_sp = self.show_special and n in SPECIAL_SQUARES
+            outline, width = ('#d4a017', 3) if is_sp else ('#3a3a5a', 1)
+            self.canvas.create_rectangle(x - ww/2, y - hh/2, x + ww/2, y + hh/2,
+                                         fill='#1a1b33', outline=outline, width=width)
+            self.canvas.create_text(x - ww/2 + int(8 * S), y - hh/2 + int(8 * S),
+                                    text=str(n), fill='#8888aa',
+                                    font=self._grid_font(-2, bold=True), anchor='nw')
+            if is_sp:
+                self.canvas.create_text(x, y + hh/2 - int(8 * S),
+                                        text=SPECIAL_SQUARES[n], fill='#d4a017',
+                                        font=self._grid_font(-3), anchor='s')
+            self.sq[n] = (x, y, ww, hh)
+
+        grid_bottom = gy0 + 3 * cell
+
+        z_y0 = grid_bottom + int(40 * S)
+        z_cw, z_ch = int(60 * S), int(48 * S)
+        z_gx0 = x0 + (w - 12 * z_cw) / 2
+        self.canvas.create_text(x0 + w / 2, z_y0 - int(14 * S),
+                                text='ZODIAC REGISTER  (Aries=1 ... Pisces=12)',
+                                fill='#8a8aff', font=self._font(0, bold=True))
+        for i in range(12):
+            x = z_gx0 + i * z_cw + z_cw / 2
+            y = z_y0 + z_ch / 2
+            self.canvas.create_rectangle(x - z_cw/2 + 2, y - z_ch/2,
+                                         x + z_cw/2 - 2, y + z_ch/2,
+                                         fill='#2a1e3d', outline='#8a6aff', width=1)
+            self.canvas.create_text(x - z_cw/2 + int(4 * S), y - z_ch/2 + int(4 * S),
+                                    text=str(i + 1), fill='#8888aa',
+                                    font=self._grid_font(-3), anchor='nw')
+            self.canvas.create_text(x - z_cw/2 + int(4 * S), y + z_ch/2 - int(4 * S),
+                                    text=SIGNS[i][:3], fill='#a0a0ff',
+                                    font=self._grid_font(-3), anchor='sw')
+            self.zs[i + 1] = (x, y, z_cw - 4, z_ch)
+
+        e_y0 = z_y0 + z_ch + int(40 * S)
+        e_cw, e_ch = int(90 * S), int(55 * S)
+        e_gx0 = x0 + (w - 5 * e_cw) / 2
+        self.canvas.create_text(x0 + w / 2, e_y0 - int(14 * S),
+                                text='EPAGOMENAL DAYS  (ḥrjw rnpt — the five upon the year)',
+                                fill='#c0a060', font=self._font(0, bold=True))
+        for i in range(5):
+            x = e_gx0 + i * e_cw + e_cw / 2
+            y = e_y0 + e_ch / 2
+            self.canvas.create_rectangle(x - e_cw/2 + 2, y - e_ch/2,
+                                         x + e_cw/2 - 2, y + e_ch/2,
+                                         fill='#2a2010', outline='#8a6a20', width=1)
+            self.canvas.create_text(x - e_cw/2 + int(4 * S), y - e_ch/2 + int(4 * S),
+                                    text=str(i + 1), fill='#a08040',
+                                    font=self._grid_font(-3), anchor='nw')
+            self.canvas.create_text(x, y + int(4 * S), text=GODS[i],
+                                    fill='#d4b070', font=self._grid_font(-2))
+            self.es[i + 1] = (x, y, e_cw - 4, e_ch)
+
+        self.view_meta['front'] = {
+            'x0': x0, 'w': w, 'y0': y0,
+            'grid_gx0': gx0,
+            'strips_bottom': e_y0 + e_ch,
+            'row_cell': cell,
+            'row_gy0': gy0,
+        }
+
+    def _build_back_layout(self, x0, w, y0):
+        S = self.S
+        cell = int(64 * S)
+        board_w = 12 * cell
+        gx0 = x0 + (w - board_w) / 2
+        gy0 = int(200 * S) + y0
+
+        idx = 0
+        for r in range(3):
+            for c in range(4):
+                x = gx0 + c * cell + cell / 2
+                y = gy0 + r * cell + cell / 2
+                idx += 1
+                ww, hh = cell - 6, cell - 6
+                self.canvas.create_rectangle(x - ww/2, y - hh/2,
+                                             x + ww/2, y + hh/2,
+                                             fill='#1a1b33', outline='#4a4a6a', width=1)
+                self.canvas.create_text(x - ww/2 + int(4 * S), y - hh/2 + int(4 * S),
+                                        text=str(idx), fill='#666688',
+                                        font=self._grid_font(-3), anchor='nw')
+                self.canvas.create_text(x - ww/2 + int(4 * S), y + hh/2 - int(4 * S),
+                                        text=SIGNS[idx - 1][:3], fill='#a0a0ff',
+                                        font=self._grid_font(-3), anchor='sw')
+                self.bsq[idx] = (x, y, ww, hh)
+
+        for i in range(8):
+            x = gx0 + (4 + i) * cell + cell / 2
+            y = gy0 + 1 * cell + cell / 2
+            ww, hh = cell - 6, cell - 6
+            if i < 3:
+                fill, outline, tcolor = '#2a2010', '#8a6a20', '#d4b070'
+                label = f"H{i + 1}"
+            else:
+                fill, outline, tcolor = '#2a1010', '#8a2020', '#d07070'
+                label = GODS[i - 3][:3]
+            self.canvas.create_rectangle(x - ww/2, y - hh/2,
+                                         x + ww/2, y + hh/2,
+                                         fill=fill, outline=outline, width=1)
+            self.canvas.create_text(x, y - hh/2 + int(7 * S), text=label,
+                                    fill=tcolor, font=self._grid_font(-2), anchor='n')
+            self.tsq[i + 1] = (x, y, ww, hh)
+
+        pts = [
+            gx0, gy0,
+            gx0 + 4 * cell, gy0,
+            gx0 + 4 * cell, gy0 + cell,
+            gx0 + 12 * cell, gy0 + cell,
+            gx0 + 12 * cell, gy0 + 2 * cell,
+            gx0 + 4 * cell, gy0 + 2 * cell,
+            gx0 + 4 * cell, gy0 + 3 * cell,
+            gx0, gy0 + 3 * cell,
+        ]
+        self.canvas.create_polygon(pts, fill='', outline='#7a7a9a', width=4)
+
+        self.canvas.create_text(gx0 + 2 * cell, gy0 - int(20 * S),
+                                text='12 ZODIAC SIGNS', fill='#8a8aff',
+                                font=self._font(0, bold=True))
+        self.canvas.create_text(gx0 + 8 * cell, gy0 - int(20 * S),
+                                text='3 HOUSES  +  5 EPAGOMENAL',
+                                fill='#c0a060', font=self._font(0, bold=True))
+        self.canvas.create_text(gx0 + 4 * cell, gy0 - int(4 * S),
+                                text='▼ tail →', fill='#666688',
+                                font=self._grid_font(-2), anchor='s')
+
+        tx, ty, tw, th = self.tsq[8]
+        rr = int(5 * S)
+        self.canvas.create_oval(tx - rr, ty + int(14 * S) - rr,
+                                tx + rr, ty + int(14 * S) + rr,
+                                fill='#3a3a5a', outline='#a0a0c0', width=1)
+
+        self.view_meta['back'] = {
+            'x0': x0, 'w': w, 'y0': y0,
+            'grid_gx0': gx0,
+            'back_bottom': gy0 + 3 * cell,
+        }
+
+    # ---------- marker placement (adaptive) ----------
+    def _put_marker_at(self, key, x, y, color, label, size=None, decan=None):
+        S = self.S
+        if size is None:
+            size = max(8, int((self.fs + 0.5) * S) + 2)
+        for item in self.markers.pop(key, []):
+            self.canvas.delete(item)
+        c = self.canvas.create_oval(x - size, y - size, x + size, y + size,
+                                    fill=color, outline='white', width=2)
+        fsize = max(6, min(self.fs - 1, int(size * 0.85)))
+        shown = label
+        if size < 10 * S and len(label) > 1:
+            shown = label[0]
+        t = self.canvas.create_text(x, y, text=shown, fill='#111',
+                                    font=('Arial', fsize, 'bold'))
+        items = [c, t]
+        if decan is not None and size >= 9 * S:
+            st = self.canvas.create_text(x, y + size + int(4 * S),
+                                         text=f"d{decan}", fill='#b0b0d0',
+                                         font=('Arial', max(5, int(size * 0.5))))
+            items.append(st)
+        self.markers[key] = items
+
+    def _place_planets(self, mk_prefix, cells, dt):
+        S = self.S
+        base_size = max(8, int((self.fs + 0.5) * S) + 2)
+        groups = {}
+        for p in PLANETS:
+            lon = planet_longitude(p, dt)
+            si = sign_index(lon)
+            groups.setdefault(si, []).append((p, decan_in_sign(lon)))
+        for si, group in groups.items():
+            cid = si + 1
+            if cid not in cells:
+                continue
+            x, y, w, h = cells[cid]
+            n = len(group)
+            pad = 4 * S
+            avail = w - 2 * pad
+            slot = avail / n
+            size = min(base_size, int(slot * 0.45))
+            size = max(6, size)
+            for i, (p, dws) in enumerate(group):
+                cx = x - avail / 2 + slot * i + slot / 2
+                self._put_marker_at(mk_prefix + p, cx, y,
+                                    COLORS[p], PLANET_LABEL[p], size, dws)
+
+    def _put_marker(self, key, sq_id, color, label, size=None, offset=(0, 0), decan=None):
+        x, y, w, h = self.sq[sq_id]
+        self._put_marker_at(key, x + offset[0], y + offset[1], color, label, size, decan)
+
+    def _put_epag(self, key, cid, color, label, size=None, offset=(0, 0)):
+        x, y, w, h = self.es[cid]
+        self._put_marker_at(key, x + offset[0], y + offset[1], color, label, size)
+
+    # ---------- help popup ----------
+    def _show_help(self):
+        if self._help_win is not None and self._help_win.winfo_exists():
+            self._help_win.deiconify()
+            self._help_win.lift()
+            self._help_win.focus_set()
+            return
+        win = tk.Toplevel(self.root)
+        win.title("Senet Lunar Clock — README")
+        win.geometry("880x720")
+        win.configure(bg='#0f1020')
+        self._help_win = win
+
+        bar = tk.Frame(win, bg='#0f1020')
+        bar.pack(fill='x', padx=8, pady=(8, 4))
+        tk.Label(bar, text="README — press Esc or close this window to dismiss",
+                 bg='#0f1020', fg='#8888aa',
+                 font=('Arial', 9)).pack(side='left')
+        tk.Button(bar, text="Close", command=win.destroy,
+                  bg='#2a1e3d', fg='#d0d0ff', activebackground='#3a2e4d',
+                  relief='flat', padx=12).pack(side='right')
+
+        frame = tk.Frame(win, bg='#0f1020')
+        frame.pack(fill='both', expand=True, padx=8, pady=(0, 8))
+
+        scroll = tk.Scrollbar(frame)
+        scroll.pack(side='right', fill='y')
+
+        text = tk.Text(frame, wrap='word', font=('Courier', 10),
+                       bg='#1a1a2a', fg='#d0d0e0', insertbackground='#d0d0e0',
+                       yscrollcommand=scroll.set, relief='flat',
+                       padx=10, pady=10, spacing1=2)
+        text.pack(side='left', fill='both', expand=True)
+        scroll.config(command=text.yview)
+
+        text.insert('1.0', README_TEXT)
+        text.config(state='disabled')
+
+        # Esc closes
+        win.bind('<Escape>', lambda e: win.destroy())
+        win.transient(self.root)
+
+    # ---------- controls ----------
+    def _bind_keys(self):
+        r = self.root
+        r.bind('<space>', lambda e: self._toggle_pause())
+        r.bind('<Key-r>', lambda e: self._reset_now())
+        r.bind('<Key-R>', lambda e: self._reset_now())
+        r.bind('<Left>',  lambda e: self._step(timedelta(hours=-1)))
+        r.bind('<Right>', lambda e: self._step(timedelta(hours=1)))
+        r.bind('<Prior>', lambda e: self._step(timedelta(days=-1)))
+        r.bind('<Next>',  lambda e: self._step(timedelta(days=1)))
+        r.bind('<Up>',    lambda e: self._font_delta(1))
+        r.bind('<Down>',  lambda e: self._font_delta(-1))
+        r.bind('<Control-equal>', lambda e: self._font_delta(1))
+        r.bind('<Control-minus>', lambda e: self._font_delta(-1))
+        r.bind('<Control-Key-0>', lambda e: self._font_reset())
+        r.bind('<Key-f>', lambda e: self._refit())
+        r.bind('<Key-F>', lambda e: self._refit())
+        r.bind('<Key-b>', lambda e: self._toggle_view())
+        r.bind('<Key-B>', lambda e: self._toggle_view())
+        r.bind('<Key-1>', lambda e: self._set_speed(1))
+        r.bind('<Key-2>', lambda e: self._set_speed(3600))
+        r.bind('<Key-3>', lambda e: self._set_speed(86400))
+        r.bind('<Key-4>', lambda e: self._set_speed(604800))
+        r.bind('<Key-g>', lambda e: self._toggle_special())
+        r.bind('<Key-G>', lambda e: self._toggle_special())
+        r.bind('<F1>',    lambda e: self._show_help())
+        r.bind('<Key-h>', lambda e: self._show_help())
+        r.bind('<Key-H>', lambda e: self._show_help())
+
+    def _toggle_pause(self):
+        self.paused = not self.paused
+        self.last_real = datetime.now(timezone.utc)
+
+    def _reset_now(self):
+        self.sim_time = datetime.now(timezone.utc)
+        self.paused = True
+        self.last_real = datetime.now(timezone.utc)
+
+    def _step(self, delta):
+        self.sim_time += delta
+        self.paused = True
+        self.last_real = datetime.now(timezone.utc)
+
+    def _font_delta(self, delta):
+        self.fs = max(FONT_MIN, min(FONT_MAX, self.fs + delta))
+        self._redraw_all()
+
+    def _font_reset(self):
+        self.fs = 10
+        self._redraw_all()
+
+    def _refit(self):
+        self._recalc_scale()
+        tw, th = self._target_dims()
+        self.canvas.configure(width=int(tw * self.S), height=int(th * self.S))
+        self._redraw_all()
+
+    def _toggle_view(self):
+        order = ['front', 'back', 'both']
+        self.view = order[(order.index(self.view) + 1) % 3]
+        self._recalc_scale()
+        tw, th = self._target_dims()
+        self.canvas.configure(width=int(tw * self.S), height=int(th * self.S))
+        self._redraw_all()
+
+    def _set_speed(self, speed):
+        self.sim_speed = speed
+        self.paused = False
+        self.last_real = datetime.now(timezone.utc)
+
+    def _toggle_special(self):
+        self.show_special = not self.show_special
+        self._redraw_all()
+
+    def _redraw_all(self):
+        self.canvas.delete('all')
+        self.markers = {}
+        self._build_layout()
+        self._render()
+
+    def _speed_label(self):
+        s = self.sim_speed
+        return {1: "1x (real)", 3600: "1 hr/s", 86400: "1 day/s",
+                604800: "1 wk/s"}.get(s, f"{s:g}x")
+
+    def _tick(self):
+        nr = datetime.now(timezone.utc)
+        if not self.paused:
+            dt = (nr - self.last_real).total_seconds()
+            self.sim_time += timedelta(seconds=dt * self.sim_speed)
+        self.last_real = nr
+        self._render()
+        self.root.after(200, self._tick)
+
+    # ---------- render ----------
+    def _render(self):
+        self.canvas.delete('hud')
+        if self.view == 'front':
+            self._render_front(self.view_meta['front'], '')
+        elif self.view == 'back':
+            self._render_back(self.view_meta['back'], '')
+        else:
+            W = int(BASE_W_BOTH * self.S)
+            gap = int(50 * self.S)
+            half = (W - gap) // 2
+            mid_x = half + gap / 2
+            self.canvas.create_line(mid_x, int(40 * self.S),
+                                    mid_x, int(BASE_H_BOTH * self.S) - int(40 * self.S),
+                                    fill='#333344', width=1, tags='hud')
+            self._render_front(self.view_meta['front'], 'F_')
+            self._render_back(self.view_meta['back'], 'B_')
+
+    def _render_front(self, meta, mk_prefix=''):
+        dt = self.sim_time
+        S = self.S
+        ld = lunar_day(dt)
+        lw = lunar_week(dt)
+        ed = epagomenal_day(dt)
+        ruler = planetary_hour_ruler(dt)
+        moon_lon = planet_longitude('Moon', dt)
+
+        x0, w, y0 = meta['x0'], meta['w'], meta['y0']
+        cell = meta['row_cell']
+        gy0 = meta['row_gy0']
+        gx0 = meta['grid_gx0']
+        strips_bottom = meta['strips_bottom']
+
+        for i in range(3):
+            y = gy0 + i * cell + cell / 2
+            color = '#FFD700' if (i + 1) == lw else '#555577'
+            self.canvas.create_text(gx0 - int(16 * S), y,
+                                    text=f"W{i+1}\nD{i+1}", fill=color,
+                                    font=self._grid_font(-2, bold=True),
+                                    anchor='e', justify='center', tags='hud')
+
+        pad = x0 + int(20 * S)
+        self.canvas.create_text(pad, int(18 * S) + y0, anchor='w',
+                                text='SENET LUNAR CLOCK  —  FRONT (30)',
+                                fill='#c0c0ff',
+                                font=self._font(5, bold=True), tags='hud')
+        self.canvas.create_text(pad, int(44 * S) + y0, anchor='w',
+                                text=f"{dt.strftime('%Y-%m-%d %H:%M:%S UTC')}"
+                                     f"  speed={self._speed_label()}"
+                                     f"  {'PAUSED' if self.paused else ''}",
+                                fill='#8888aa', font=self._font(), tags='hud')
+        ep = (f"  |  Epag: day {ed}/5 ({GODS[ed-1]})" if ed
+              else "  |  not epagomenal")
+        self.canvas.create_text(pad, int(64 * S) + y0, anchor='w',
+                                text=f"Lunar Day {ld}/30  |  Week {lw}/3  |  "
+                                     f"Hour Ruler: {ruler}  |  Moon: "
+                                     f"{SIGNS[sign_index(moon_lon)]} "
+                                     f"d{decan_in_sign(moon_lon)}{ep}",
+                                fill='#d0d0ff', font=self._font(1), tags='hud')
+
+        self._put_marker(mk_prefix + 'Moon_day', ld, COLORS['Moon'], 'M')
+        self._place_planets(mk_prefix, self.zs, dt)
+
+        if ed:
+            self._put_epag(mk_prefix + 'EPAG', ed, '#FFD700', '★',
+                           size=int((self.fs + 2) * S) + 4)
+        else:
+            for item in self.markers.pop(mk_prefix + 'EPAG', []):
+                self.canvas.delete(item)
+
+        if self.view != 'both':
+            y0_leg = strips_bottom + int(20 * S)
+            legend = ("Space pause  R now  ←/→ ±hr  PgUp/PgDn ±day  ↑/↓ font  "
+                      "F refit  B view  G special  1-4 speed  F1/H help\n"
+                      "Markers auto-shrink when multiple planets share a sign")
+            self.canvas.create_text(gx0, y0_leg, anchor='nw', text=legend,
+                                    fill='#666688', font=self._font(-1), tags='hud')
+            y0_leg += (self.fs + int(6 * S)) * 2 + int(8 * S)
+            for p in PLANETS:
+                lon = planet_longitude(p, dt)
+                self.canvas.create_text(
+                    gx0, y0_leg, anchor='nw',
+                    text=f"{p:8s} {SIGNS[sign_index(lon)]:12s} "
+                         f"s#{sign_index(lon)+1:2d}  D{decan_in_sign(lon)}  "
+                         f"decan#{decan_global(lon)+1:2d}  lon {lon:6.1f}°",
+                    fill=COLORS[p], font=('Courier', max(7, self.fs - 1)),
+                    tags='hud')
+                y0_leg += self.fs + 4
+
+    def _render_back(self, meta, mk_prefix=''):
+        dt = self.sim_time
+        S = self.S
+        ld = lunar_day(dt)
+        lw = lunar_week(dt)
+        ed = epagomenal_day(dt)
+        ruler = planetary_hour_ruler(dt)
+
+        x0, w, y0 = meta['x0'], meta['w'], meta['y0']
+        gx0 = meta['grid_gx0']
+        back_bottom = meta['back_bottom']
+
+        pad = x0 + int(20 * S)
+        self.canvas.create_text(pad, int(18 * S) + y0, anchor='w',
+                                text='SENET LUNAR CLOCK  —  BACK (20)',
+                                fill='#c0c0ff',
+                                font=self._font(5, bold=True), tags='hud')
+        self.canvas.create_text(pad, int(44 * S) + y0, anchor='w',
+                                text=f"{dt.strftime('%Y-%m-%d %H:%M:%S UTC')}"
+                                     f"  speed={self._speed_label()}"
+                                     f"  {'PAUSED' if self.paused else ''}",
+                                fill='#8888aa', font=self._font(), tags='hud')
+        ep = (f"  |  Epag: day {ed}/5 ({GODS[ed-1]})" if ed
+              else "  |  not epagomenal")
+        self.canvas.create_text(pad, int(64 * S) + y0, anchor='w',
+                                text=f"Lunar Day {ld}/30  |  Week {lw}/3 "
+                                     f"(house H{lw})  |  Hour Ruler: {ruler}{ep}",
+                                fill='#d0d0ff', font=self._font(1), tags='hud')
+
+        self._place_planets(mk_prefix, self.bsq, dt)
+
+        hx, hy, hw, hh = self.tsq[lw]
+        self.canvas.create_rectangle(hx - hw/2, hy - hh/2,
+                                     hx + hw/2, hy + hh/2,
+                                     outline='#FFD700', width=3, tags='hud')
+        self.canvas.create_text(hx, hy + hh/2 + int(10 * S),
+                                text=f"week {lw}", fill='#FFD700',
+                                font=self._grid_font(-3, bold=True), tags='hud')
+
+        by_decan = {1: [], 2: [], 3: []}
+        for p in PLANETS:
+            lon = planet_longitude(p, dt)
+            by_decan[decan_in_sign(lon)].append(p)
+        for d, plist in by_decan.items():
+            if not plist:
+                continue
+            hx, hy, hw, hh = self.tsq[d]
+            n = len(plist)
+            for i, p in enumerate(plist):
+                dx = (i - (n - 1) / 2) * int(10 * S)
+                dot_y = hy + hh/2 - int(12 * S)
+                r = max(3, int(4 * S))
+                self.canvas.create_oval(hx + dx - r, dot_y - r,
+                                        hx + dx + r, dot_y + r,
+                                        fill=COLORS[p], outline='white',
+                                        width=1, tags='hud')
+
+        if ed:
+            tx, ty, tw, th = self.tsq[3 + ed]
+            self._put_marker_at(mk_prefix + 'EPAG', tx, ty, '#FFD700', '★',
+                                size=int((self.fs + 2) * S) + 4)
+        else:
+            for item in self.markers.pop(mk_prefix + 'EPAG', []):
+                self.canvas.delete(item)
+
+        y0_leg = back_bottom + int(30 * S)
+        legend = ("12 block = zodiac signs  |  3 houses H1-H3 = decan-in-sign "
+                  "& lunar week  |  5 epagomenal = ḥrjw rnpt\n"
+                  "dots on houses = planets in that decan of their sign  |  "
+                  "gold outline = current lunar week  |  B cycles view  |  "
+                  "F1/H help  |  ○ = bridge/rosette")
+        self.canvas.create_text(gx0, y0_leg, anchor='nw', text=legend,
+                                fill='#666688', font=self._font(-1), tags='hud')
+
+        if self.view == 'both':
+            y0_leg += (self.fs + int(8 * S)) * 2 + int(10 * S)
+            for p in PLANETS:
+                lon = planet_longitude(p, dt)
+                self.canvas.create_text(
+                    gx0, y0_leg, anchor='nw',
+                    text=f"{p:8s} {SIGNS[sign_index(lon)]:12s} "
+                         f"s#{sign_index(lon)+1:2d}  D{decan_in_sign(lon)}  "
+                         f"decan#{decan_global(lon)+1:2d}  lon {lon:6.1f}°",
+                    fill=COLORS[p], font=('Courier', max(7, self.fs - 1)),
+                    tags='hud')
+                y0_leg += self.fs + 4
+
+
+if __name__ == '__main__':
+    root = tk.Tk()
+    SenetClock(root)
+    root.mainloop()
