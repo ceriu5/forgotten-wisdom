@@ -53,11 +53,12 @@
 </section>
 
 <div class="note"><strong>Later field test — instructions, not a current requirement:</strong> the physical method is documented in the <a href="research.html">Research Directions</a>. When tested, record repeated altitude readings and (if reliable) true azimuth. Compare solar-system targets with JPL Horizons; identify stars through SIMBAD and use Gaia astrometry where available. Keep measured observations, catalogue data, ephemerides, and board predictions as separate data classes.</div>
+<div class="note"><strong>First target: Sirius — Sopdet / Sothis.</strong> This is historically motivated: Egyptian sources associate Sirius' heliacal rising with New Year and the inundation season. A surviving merkhet dated about 600 BCE is catalogued by the Science Museum Group as a stellar timekeeping and surveying instrument; its described night-time method observes selected stars crossing the north–south meridian. These are related but distinct precedents: heliacal rising is not meridian transit, and we do not claim this particular merkhet measured Sirius' heliacal rising. <a href="https://www.metmuseum.org/essays/telling-time-in-ancient-egypt">Metropolitan Museum on Egyptian timekeeping</a> · <a href="https://collection.sciencemuseumgroup.org.uk/objects/co500/egyptian-merkhet">Science Museum Group merkhet object 1929-585</a> · <a href="https://doi.org/10.1524/zaes.2011.0010">2011 Sirius rising study</a>.</div>
 <section class="panel">
 <h2>Field observation log · inclinometer / merkhet experiment</h2>
 <p>This panel is a future data-entry aid for use after carrying out the written field protocol. It does not perform a sighting or calculate the sky. The reconstruction is inspired by the merkhet-and-bay concept; it does not claim that a modern inclinometer was used in antiquity.</p>
 <div class="controls">
-<div class="field"><label for="obsTarget">Target / star name</label><input id="obsTarget" placeholder="e.g. Sirius"></div>
+<div class="field"><label for="obsTarget">Target / star name</label><input id="obsTarget" value="Sirius (Sopdet / Sothis)" placeholder="Sirius (Sopdet / Sothis)"></div>
 <div class="field"><label for="obsTime">Observation time (UTC)</label><input id="obsTime" type="datetime-local"></div>
 <div class="field"><label for="obsAltitude">Measured altitude (degrees)</label><input id="obsAltitude" type="number" step="0.01" placeholder="e.g. 32.45"></div>
 <div class="field"><label for="obsAzimuth">Measured azimuth (degrees, optional)</label><input id="obsAzimuth" type="number" step="0.01" placeholder="0–360"></div>
