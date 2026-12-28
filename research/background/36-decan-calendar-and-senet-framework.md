@@ -152,34 +152,37 @@ This distinction lets the project use the numerical architecture creatively whil
 
 ## 9. Book of the Dead, Spell 17: a primary research thread
 
-**Why this belongs at the center of the model:** Spell 17 is a substantial theological composition with an established relationship to Coffin Text Spell 335. In the Papyrus of Ani, its opening rubric explicitly mentions playing the *znt* game. A modern study of the Ramesside vignette tradition identifies Ani's opening scene as the deceased and his wife seated before a *znt*-game table, and interprets the game as symbolising the soul's passage through the Duat. This gives the Senet connection a much more concrete textual and iconographic point of departure than numerical resemblance alone.
+**Visual observation from the Papyrus of Ani vignette:** The pylon/gate façade contains **two connected 30-cell grids**. The working description is two 5 × 6 arrays (30 cells each), joined within one architectural composition: 60 cells in total. This is the project's observed feature and must not be reduced to a generic checkerboard or merely decorative pattern.
 
-### The two 5 × 6 grids: observation and hypothesis
+The image is the illustrated vignette above the Spell 17 text. It is not a diagram embedded in the hieroglyphic text. Budge's facsimile labels the feature as a pylon or gate with folding doors, “The Door of the Funeral Passages”; a modern study of Spell 17 vignettes identifies the Ani example as the seventh scene, a closed pylon/gate captioned “Rosetjau.” These descriptions identify the architectural subject, but do not themselves explain the grid pattern or its numerical structure.
 
-The project observation to investigate is that Spell 17 presents two 5 × 6 grids which appear to be connected. Each grid has 30 positions; together they provide 60 positions. Their relationship to the 36 decans and a possible 72-fold structure is not yet established by the sources reviewed here.
+**Why this belongs at the center of the model:** Spell 17 is a substantial theological composition with an established relationship to Coffin Text Spell 335. In the Papyrus of Ani, its opening rubric explicitly mentions playing the *znt* game. The combination of the *znt* reference and a gate façade containing two connected 30-cell arrays creates a focused research problem: whether the paired arrays, the game, and the decanal/calendar structures are related in the composition's symbolic program.
 
-This should be treated as a specific manuscript/iconographic research question, not silently converted into a historical conclusion. The next step is to identify the exact Spell 17 witness and plate in which both grids appear, document the layout and labels cell by cell, and compare variant witnesses. The Papyrus of Ani is a key starting point because its Spell 17 rubric mentions the *znt* game and its vignette depicts the game table; however, the existence and interpretation of the two 5 × 6 grids must be verified directly against the relevant facsimile and scholarly edition.
+### The two connected 5 × 6 grids: observation and hypothesis
+
+Each array contains 30 cells; together they provide 60. The first comparison is with the 30-square Senet board and the 30-day Egyptian civil-calendar month. The paired construction may be significant, but the relationship of the 60 cells to the 36 decans and a possible 72-fold structure is not established by the image alone.
+
+This should be treated as a specific manuscript/iconographic research question, not silently converted into a historical conclusion. The next step is to document the exact cell boundaries, orientation, sequence, colors, central joining feature, and any signs or labels in the original facsimile, then compare variant witnesses. The Papyrus of Ani is a key starting point because its Spell 17 rubric mentions the *znt* game and its vignette depicts the game table elsewhere in the composition; the pylon image itself must be analyzed on its own terms.
 
 ### Structural possibilities to test (not conclusions)
 
-- **30 + 30:** two 5 × 6 arrays each contain 30 cells, matching the number of squares on a standard Senet board and the number of days in an Egyptian civil-calendar month.
-- **Two registers / paired arrays:** determine whether the grids are complementary, sequential, mirrored, or represent distinct categories. Their visual connection alone does not tell us which.
+- **30 + 30:** two connected 5 × 6 arrays each contain 30 cells, matching the number of squares on a standard Senet board and the number of days in an Egyptian civil-calendar month.
+- **Paired arrays:** determine whether the two grids are complementary, sequential, mirrored, or represent distinct categories. Their physical connection is observable; its meaning is not yet known.
 - **36 decans:** test whether any labels, ordering, groupings, or accompanying text explicitly identify decans or decanal stars. Do not assume that 60 cells encode 36 decans simply because a mapping can be devised.
-- **72:** the proposed 72 five-day halves of 36 decans remain a separate arithmetic model. A 60-cell arrangement does not itself yield 72; any proposed transformation from 60 to 72 must be stated explicitly and justified from the source.
-- **Senet:** compare the grids with archaeological Senet boards and the *znt* game references. The Spell 17 scene is important evidence for the presence of the game in the funerary composition, but it does not by itself prove that the grids are a Senet board or that Senet encoded the decan calendar.
+- **72:** the proposed 72 five-day halves of 36 decans remain a separate arithmetic model. The 60-cell façade does not itself yield 72; any proposed transformation from 60 to 72 must be stated explicitly and justified from the source.
+- **Senet:** compare the two 30-cell arrays with archaeological Senet boards and the *znt* game references. The Spell 17 scene is important evidence for the presence of the game in the funerary composition, but it does not by itself prove that the pylon façade is a Senet board or that Senet encoded the decan calendar.
 
 ### Questions for the source examination
 
-1. Which manuscript contains the two grids, and what is its date and provenance?
-2. Are the grids part of the Spell 17 text, a vignette, a commentary/gloss, or a modern plate/editorial layout?
-3. What signs, figures, numbers, or labels occupy each of the 60 cells?
-4. Are the two arrays physically joined, linked by a line, paired by a caption, or only adjacent?
-5. Do other Spell 17 witnesses preserve the same arrangement, and how do they vary?
-6. Does the text surrounding the grids refer to stars, decans, days, months, hours, divine groups, or the *znt* game?
+1. Which manuscript witnesses preserve the two connected 30-cell grids, and what are their dates and provenances?
+2. Are the two arrays consistently 5 × 6 in other witnesses, or does the cell count/layout vary?
+3. What is the precise architecture of the connection between the arrays?
+4. Do colors, cell contents, signs, or labels create an identifiable reading order?
+5. Are the grids part of a recurring pylon design elsewhere in Egyptian iconography?
+6. Does the text surrounding the vignette refer to stars, decans, days, months, hours, divine groups, or the *znt* game?
 7. Can a proposed 36/72 mapping account for every cell without arbitrary omissions, duplication, or rearrangement?
 
-**Working status:** The Spell 17 / *znt* / Senet relationship is a high-priority research lead. The 5 × 6 + 5 × 6 observation is recorded as the project's hypothesis pending exact witness identification and direct transcription. No direct historical link between the grids, the 36 Egyptian decans, and 72 quinances is asserted at this stage.
-
+**Working status:** The two connected 30-cell grids in the Spell 17 pylon vignette are recorded as a visual observation from the supplied image. Their 5 × 6 organization, relation to *znt*/Senet, and possible relation to the 36 decans and 72 quinances are high-priority research questions. No direct historical link among these systems is asserted at this stage.
 ## 10. Research bibliography and confidence framework
 
 The project's reading list distinguishes four levels of confidence:
