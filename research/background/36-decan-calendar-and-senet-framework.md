@@ -245,3 +245,17 @@ The project's reading list distinguishes four levels of confidence:
 ### Reading discipline
 
 A numerical match is a reason to investigate, not proof of transmission. Preserve the witness, date, edition, exact wording or image, and confidence level for every claim. Where a source does not establish a proposed connection, label the connection as inference or hypothesis.
+
+
+### One Senet circuit as one month-cycle
+
+The project's central Senet-calendar proposal is not that the two 30-cell arrays together make one 60-day month. Rather, **one complete circuit of the 30-square game track is proposed as one 30-day month-cycle** within the 360-day framework:
+
+- One complete 30-square circuit = one 30-day month-cycle.
+- Twelve monthly circuits = 12 × 30 = 360 days.
+- The 360-day cycle is then completed by the five epagomenal days, represented separately.
+- The two connected 30-cell fields on the Spell 17 pylon may therefore depict a paired or repeated 30-unit structure. Whether they represent two successive month-cycles, two complementary phases, or something else must be determined from the iconography and textual context; do not automatically read them as one 60-day month.
+
+**Lunar-calendar qualification:** “Lunar month” is useful as the project's working metaphor for a recurring cycle, but it should not be conflated with the astronomical synodic month of about 29.53 days. The Egyptian civil-calendar month was a fixed 30 days. The relationship between the Senet circuit, lunar observation, and the civil month needs its own evidence and should remain an explicit research question.
+
+This clarifies the intended model: the 30-square loop is the monthly unit; the 36 decans organize the 360-day year into ten-day periods; the proposed 72 five-day halves subdivide those periods. The pylon's two connected 30-cell fields are a visual clue to investigate alongside this model, not proof of it.
