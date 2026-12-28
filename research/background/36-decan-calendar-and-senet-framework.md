@@ -148,3 +148,97 @@ The board mapping is an interpretive model. Senet's archaeological and textual e
 The most defensible foundation is the Egyptian calendrical structure: **36 ten-day periods = 360 days, with five additional epagomenal days completing the civil year.** The 72-part layer follows arithmetically if each ten-day period is divided into two five-day halves. The planetary sequence, zodiacal faces, Solomonic spirits, Soyga matrix, and Senet correspondences are separate historical or modern layers that may be compared, but should not be collapsed into a single ancient system without evidence.
 
 This distinction lets the project use the numerical architecture creatively while keeping historical claims testable.
+
+
+## 9. Book of the Dead, Spell 17: a primary research thread
+
+**Why this belongs at the center of the model:** Spell 17 is a substantial theological composition with an established relationship to Coffin Text Spell 335. In the Papyrus of Ani, its opening rubric explicitly mentions playing the *znt* game. A modern study of the Ramesside vignette tradition identifies Ani's opening scene as the deceased and his wife seated before a *znt*-game table, and interprets the game as symbolising the soul's passage through the Duat. This gives the Senet connection a much more concrete textual and iconographic point of departure than numerical resemblance alone.
+
+### The two 5 × 6 grids: observation and hypothesis
+
+The project observation to investigate is that Spell 17 presents two 5 × 6 grids which appear to be connected. Each grid has 30 positions; together they provide 60 positions. Their relationship to the 36 decans and a possible 72-fold structure is not yet established by the sources reviewed here.
+
+This should be treated as a specific manuscript/iconographic research question, not silently converted into a historical conclusion. The next step is to identify the exact Spell 17 witness and plate in which both grids appear, document the layout and labels cell by cell, and compare variant witnesses. The Papyrus of Ani is a key starting point because its Spell 17 rubric mentions the *znt* game and its vignette depicts the game table; however, the existence and interpretation of the two 5 × 6 grids must be verified directly against the relevant facsimile and scholarly edition.
+
+### Structural possibilities to test (not conclusions)
+
+- **30 + 30:** two 5 × 6 arrays each contain 30 cells, matching the number of squares on a standard Senet board and the number of days in an Egyptian civil-calendar month.
+- **Two registers / paired arrays:** determine whether the grids are complementary, sequential, mirrored, or represent distinct categories. Their visual connection alone does not tell us which.
+- **36 decans:** test whether any labels, ordering, groupings, or accompanying text explicitly identify decans or decanal stars. Do not assume that 60 cells encode 36 decans simply because a mapping can be devised.
+- **72:** the proposed 72 five-day halves of 36 decans remain a separate arithmetic model. A 60-cell arrangement does not itself yield 72; any proposed transformation from 60 to 72 must be stated explicitly and justified from the source.
+- **Senet:** compare the grids with archaeological Senet boards and the *znt* game references. The Spell 17 scene is important evidence for the presence of the game in the funerary composition, but it does not by itself prove that the grids are a Senet board or that Senet encoded the decan calendar.
+
+### Questions for the source examination
+
+1. Which manuscript contains the two grids, and what is its date and provenance?
+2. Are the grids part of the Spell 17 text, a vignette, a commentary/gloss, or a modern plate/editorial layout?
+3. What signs, figures, numbers, or labels occupy each of the 60 cells?
+4. Are the two arrays physically joined, linked by a line, paired by a caption, or only adjacent?
+5. Do other Spell 17 witnesses preserve the same arrangement, and how do they vary?
+6. Does the text surrounding the grids refer to stars, decans, days, months, hours, divine groups, or the *znt* game?
+7. Can a proposed 36/72 mapping account for every cell without arbitrary omissions, duplication, or rearrangement?
+
+**Working status:** The Spell 17 / *znt* / Senet relationship is a high-priority research lead. The 5 × 6 + 5 × 6 observation is recorded as the project's hypothesis pending exact witness identification and direct transcription. No direct historical link between the grids, the 36 Egyptian decans, and 72 quinances is asserted at this stage.
+
+## 10. Research bibliography and confidence framework
+
+The project's reading list distinguishes four levels of confidence:
+
+- **[A]** Securely attested text or manuscript; the claim is what the witness says.
+- **[B]** Scholarly consensus, standard edition, or established reference work.
+- **[C]** Attributed or inferred dating; treat as a hypothesis.
+- **[D]** Structural parallel or construction; interesting, but not evidence of historical transmission.
+- **[POP] / [LEAD]** Popular source or incomplete bibliographic lead; useful for orientation only.
+
+### Egyptian decans and horoscopic evidence
+
+- O. Neugebauer and Richard A. Parker, *Egyptian Astronomical Texts III: Decans* (Providence, 1969), especially the standard decan-name material and relevant plates.
+- Alexander Jones, ed. and trans., *Astronomical Papyri from Oxyrhynchus*, 2 vols. (Philadelphia, 1999), including P.Oxy. 4245, 4277, 4280, 4283, 4284, and 4285.
+- O. Neugebauer and H. B. Van Hoesen, *Greek Horoscopes* (Philadelphia, 1959), charts 81 and 95.
+- Dorian Gieseler Greenbaum, *The Daimon in Hellenistic Astrology: Origins and Influence* (Leiden, 2015), §4.9, especially pp. 234–235.
+- CCAG VIII/3, 122.5–12, for the 36 “airs” and the text's reference to “sixty others.”
+- Joachim Quack, “Dekane,” for differences among decan series and the problems in interpreting particular lists.
+
+### Seventy-two pentads / five-degree divisions
+
+- Franz Boll, “Die Erforschung der antiken Astrologie” (1908).
+- Wilhelm Gundel, *Dekane und Dekansternbilder* (1936).
+- The Salmeschiniaka is lost; its proposed third-century BCE setting and association with 72 pentads are attributed scholarly reconstructions, not a surviving manuscript date. The 72 pentads in this tradition mean 72 zodiacal fifths, not the later 72 names of God.
+
+### *Testament of Solomon* and magical texts
+
+- Chester Charlton McCown, *The Testament of Solomon* (Leipzig, 1922), critical Greek text.
+- D. C. Duling, “The Testament of Solomon,” in *The Old Testament Pseudepigrapha*, vol. 1 (1983), pp. 960–987.
+- F. C. Conybeare, “The Testament of Solomon,” *Jewish Quarterly Review* (1898).
+- Peter Busch, *Das Testament Salomos* (Berlin, 2006).
+- Keep the 36 *stoicheia* / *kosmokratores* in the *Testament of Solomon* distinct from the later systematic 72-spirit list associated with the *Ars Goetia*.
+
+### The 72-letter name and its textual history
+
+- Mishnah, *Sukkah* 4:5; Babylonian Talmud, *Sukkah* 45a.
+- Genesis Rabbah 44:19; Leviticus Rabbah 23:2; Numbers Rabbah 1:11.
+- Rashi on *Sukkah* 45a; Abraham Ibn Ezra on Exodus 14:19; *Zohar*, Beshalach.
+- Valentina Izmirlieva, *All the Names of the Lord: Lists, Mysticism, and Magic* (Chicago, 2008).
+- For the Exodus 14:19–21 construction, compare the Westminster Leningrad Codex, Rahlfs-Hanhart Septuagint, Samaritan Pentateuch, and relevant Dead Sea Scrolls Exodus witnesses. The 72-triplet extraction is a later interpretive procedure; do not project it unchanged into every textual witness.
+
+### The Renaissance synthesis
+
+- Heinrich Cornelius Agrippa, *De Occulta Philosophia* (1533), especially book I, chapters 71/73, and book II, chapter 37.
+- The Agrippa material is an important explicit synthesis point linking 72 zodiacal fifths, angels, divine names, and other 72-fold traditions. Treat this as a Renaissance weld, not proof that all the systems were one in ancient Egypt.
+- *Picatrix* (*Ghayat al-Hakim*) is a source for the 36 decan images.
+
+### *Book of Soyga*
+
+- Bodleian Library, MS Arch. G. 10; British Library, Sloane MS 8.
+- The 36 tables of 36 × 36 letters give 36³ = 46,656 = 6⁶ cells. This is a documented mathematical structure; a direct dependence on Egyptian decans or the *Testament of Solomon* is not established.
+
+### Spell 17 and the *znt* game
+
+- Günther Lapp, *Die altägyptische Totenbuch-Spruchgruppe 17* (2006), an edition of the 18th-Dynasty versions and an important basis for checking the text.
+- E. A. Wallis Budge, *The Papyrus of Ani: A Reproduction in Facsimile* (1913), plates for Chapter XVII. Use the facsimile as a historical witness, while preferring current specialist editions and translations for interpretation.
+- Mykola Tarasenko, “An Era of Perfection: The Vignettes of Book of the Dead Spell 17 in the Papyri of Ramesside Period,” in *Current Research in Egyptology 2024* (published 2025), pp. 315–334. This study discusses the variation and development of Spell 17 vignettes and identifies the *znt*-game scene in the Papyrus of Ani.
+- Spell 17 develops from Coffin Text Spell 335; do not confuse this with Coffin Text Spell 17.
+
+### Reading discipline
+
+A numerical match is a reason to investigate, not proof of transmission. Preserve the witness, date, edition, exact wording or image, and confidence level for every claim. Where a source does not establish a proposed connection, label the connection as inference or hypothesis.
