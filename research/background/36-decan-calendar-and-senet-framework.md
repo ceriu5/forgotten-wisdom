@@ -259,3 +259,17 @@ The project's central Senet-calendar proposal is not that the two 30-cell arrays
 **Lunar-calendar qualification:** “Lunar month” is useful as the project's working metaphor for a recurring cycle, but it should not be conflated with the astronomical synodic month of about 29.53 days. The Egyptian civil-calendar month was a fixed 30 days. The relationship between the Senet circuit, lunar observation, and the civil month needs its own evidence and should remain an explicit research question.
 
 This clarifies the intended model: the 30-square loop is the monthly unit; the 36 decans organize the 360-day year into ten-day periods; the proposed 72 five-day halves subdivide those periods. The pylon's two connected 30-cell fields are a visual clue to investigate alongside this model, not proof of it.
+
+
+### Alternative reading: paired day and night cycles
+
+A second interpretation of the two connected 30-cell fields must remain open: they may represent **day and night as paired cycles**, with the Egyptian temporal division of 12 hours of day and 12 hours of night.
+
+This is not the same model as two successive 30-day month-cycles. The two possibilities should be kept side by side until the iconography and textual evidence can distinguish them:
+
+1. **Paired month model:** each 30-cell field corresponds to a 30-day monthly circuit; the two fields show two linked or successive month units.
+2. **Day/night model:** the two fields correspond to the two halves of the daily cycle—day and night—each conventionally divided into 12 hours.
+
+The day/night interpretation raises a further question: why is each field rendered with 30 cells if it represents a 12-hour period? The cells might encode finer subdivisions, stations, or another ordered structure, but no such conversion should be assumed. We need to inspect the cell pattern, count, colors, labels, and any associated Spell 17 text, and compare them with Egyptian depictions and texts of the 12 hours of day and 12 hours of night.
+
+**Current status:** both readings are live hypotheses. The 30-cell Senet circuit as a month-cycle remains the project's game/calendar proposal; the paired day/night reading is an alternative possible meaning of the two 30-cell fields in the pylon. They may also be related at a higher level (a repeating daily cycle within a monthly/yearly cycle), but that synthesis requires evidence rather than numerical analogy alone.
